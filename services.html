@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Our Services | OG Kantinka – Visa, Flights, Hotels, Insurance, Passport,
+      Exchange
+    </title>
+    <meta
+      name="description"
+      content="Full travel services from OG Kantinka: visa assistance, flight ticketing, hotel booking, travel insurance, passport & birth cert, airport transfer, car rental, money exchange, medical tourism, corporate travel."
+    />
+    <link
+      rel="canonical"
+      href="https://www.ogkantinkatravel.com/services.html"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b3c'/><text y='.9em' font-size='58' font-family='Georgia,serif' font-weight='900' fill='white' x='10' font-style='italic'>OK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      .car-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .car-card {
+        background: white;
+        border-radius: var(--r-lg);
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+        position: relative;
+      }
+      .car-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--green), var(--crimson));
+        transform: scaleX(0);
+        transition: transform 0.35s var(--ease-out);
+        z-index: 1;
+      }
+      .car-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+        border-color: var(--green-wash);
+      }
+      .car-card:hover::before {
+        transform: scaleX(1);
+      }
+      .car-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s var(--ease-out);
+      }
+      .car-card:hover img {
+        transform: scale(1.04);
+      }
+
+      .car-card-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .card-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: var(--r-full);
+        background: var(--green-wash);
+        color: var(--green);
+        font-family: var(--ff-body);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        width: fit-content;
+      }
+
+      .car-card-specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0 10px;
+      }
+      .car-spec {
+        background: var(--gray-100);
+        color: var(--gray-600);
+        padding: 3px 10px;
+        border-radius: var(--r-full);
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--ff-body);
+      }
+
+      .car-card-price {
+        font-family: var(--ff-head);
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--green);
+        margin-top: auto;
+        padding-top: 12px;
+      }
+
+      .car-card-body .btn.btn-primary {
+        background: var(--green);
+        color: white;
+        border: none;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-weight: 700;
+        transition: opacity 0.2s, transform 0.18s var(--ease);
+      }
+      .car-card-body .btn.btn-primary:hover {
+        opacity: 0.88;
+        transform: translateY(-1px);
+      }
+      #cars .text-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #cars .btn-get-started {
+        width: auto;
+        padding: 11px 32px;
+        border-radius: var(--r-full);
+      }
+
+      @media (max-width: 900px) {
+        .car-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .car-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      /*SERVICE CARDS GRID*/
+      .svc-tray {
+        background: var(--cream);
+        border-radius: var(--r-xl);
+        padding: 40px 36px;
+        border: 1.5px solid var(--gray-200);
+      }
+      .svc-auto-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 22px;
+      }
+      .svc-card {
+        background: white;
+        border-radius: var(--r-lg);
+        padding: 28px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        display: flex;
+        flex-direction: column;
+        transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .svc-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--green), var(--crimson));
+        transform: scaleX(0);
+        transition: transform 0.35s var(--ease-out);
+      }
+      .svc-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+        border-color: var(--green-wash);
+      }
+      .svc-card:hover::before {
+        transform: scaleX(1);
+      }
+      .svc-card-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: var(--r-md);
+        background: var(--green-wash);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        transition: background 0.2s, transform 0.25s var(--ease);
+      }
+      .svc-card-icon svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--green);
+        fill: none;
+        stroke-width: 1.8;
+        transition: stroke 0.2s;
+      }
+      .svc-card:hover .svc-card-icon {
+        background: var(--green);
+        transform: scale(1.1) rotate(5deg);
+      }
+      .svc-card:hover .svc-card-icon svg {
+        stroke: white;
+      }
+      .svc-card-title {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--ink);
+        margin-bottom: 9px;
+      }
+      .svc-card-desc {
+        font-size: 13.5px;
+        color: var(--gray-500);
+        line-height: 1.7;
+        flex: 1;
+        margin-bottom: 20px;
+      }
+      .svc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .svc-tag {
+        background: var(--gray-100);
+        color: var(--gray-600);
+        padding: 3px 10px;
+        border-radius: var(--r-full);
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--ff-body);
+      }
+      .svc-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+      }
+      .btn-more-info {
+        width: 100%;
+        padding: 10px;
+        border-radius: var(--r-md);
+        border: 1.5px solid var(--gray-200);
+        color: var(--green);
+        font-family: var(--ff-body);
+        font-size: 13px;
+        font-weight: 600;
+        background: none;
+        transition: background 0.2s, border-color 0.2s;
+        cursor: pointer;
+      }
+      .btn-more-info:hover {
+        background: var(--green-wash);
+        border-color: var(--green);
+      }
+      .btn-get-started {
+        width: 100%;
+        padding: 11px;
+        border-radius: var(--r-md);
+        background: var(--green);
+        color: white;
+        font-family: var(--ff-body);
+        font-size: 13px;
+        font-weight: 700;
+        border: none;
+        transition: opacity 0.2s;
+        cursor: pointer;
+      }
+      .btn-get-started:hover {
+        opacity: 0.88;
+      }
+
+      /*TIER SELECTOR*/
+      .tier-card {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 32px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+      }
+      .tier-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .tier-card-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--r-md);
+        background: var(--green-wash);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .tier-card-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--green);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .tier-card-title {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--ink);
+      }
+      .tier-card-sub {
+        font-size: 13px;
+        color: var(--gray-500);
+        margin-top: 2px;
+      }
+      .tier-tabs {
+        display: flex;
+        gap: 0;
+        background: var(--gray-100);
+        border-radius: var(--r-md);
+        padding: 4px;
+        margin-bottom: 18px;
+        width: fit-content;
+      }
+      .tier-tab {
+        padding: 8px 20px;
+        border-radius: var(--r-sm);
+        font-family: var(--ff-body);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gray-500);
+        cursor: pointer;
+        border: none;
+        background: none;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+      .tier-tab:hover {
+        color: var(--ink);
+      }
+      .tier-tab.active {
+        background: white;
+        color: var(--green);
+        box-shadow: var(--shadow-xs);
+        font-weight: 700;
+      }
+      .tier-panel {
+        display: none;
+        animation: panelFade 0.3s ease;
+      }
+      .tier-panel.active {
+        display: block;
+      }
+      @keyframes panelFade {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .tier-detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--gray-100);
+      }
+      .tier-detail-row:last-child {
+        border: none;
+        padding-top: 14px;
+        font-weight: 700;
+        border-top: 1.5px solid var(--gray-200);
+        margin-top: 4px;
+      }
+      .tier-detail-lbl {
+        font-size: 13.5px;
+        color: var(--gray-600);
+        font-family: var(--ff-body);
+      }
+      .tier-detail-val {
+        font-family: var(--ff-body);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .tier-detail-val.green {
+        color: var(--green);
+      }
+      .tier-detail-val.red {
+        color: var(--crimson);
+      }
+
+      /*EXCHANGE SECTION*/
+      .exchange-full {
+        background: linear-gradient(
+          135deg,
+          var(--green-dark),
+          var(--green-mid)
+        );
+        border-radius: var(--r-xl);
+        padding: 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .exchange-full::before {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 250px;
+        height: 250px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 50%;
+      }
+      .exchange-rate-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .rate-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--r-md);
+        padding: 14px;
+        text-align: center;
+        transition: background 0.2s;
+        cursor: default;
+      }
+      .rate-card:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .rate-flag {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      .rate-code {
+        font-family: var(--ff-body);
+        font-size: 13.5px;
+        font-weight: 800;
+        color: white;
+      }
+      .rate-name {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 2px;
+        font-family: var(--ff-body);
+      }
+
+      /*GLOBAL REACH*/
+      .reach-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 18px;
+      }
+      .reach-card {
+        position: relative;
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        min-height: 300px;
+        box-shadow: var(--shadow-md);
+      }
+      .reach-card.tall {
+        min-height: 420px;
+      }
+      .reach-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease-out);
+      }
+      .reach-card:hover img {
+        transform: scale(1.07);
+      }
+      .reach-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 31, 19, 0.88) 0%,
+          rgba(15, 31, 19, 0.15) 60%,
+          transparent 100%
+        );
+      }
+      .reach-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 22px;
+      }
+      .reach-cat {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.58);
+        display: block;
+        margin-bottom: 5px;
+        font-family: var(--ff-body);
+      }
+      .reach-name {
+        font-family: var(--ff-head);
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: white;
+      }
+
+      /*FAQ*/
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .faq-item {
+        border-radius: var(--r-lg);
+        border: 1.5px solid var(--gray-200);
+        background: white;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .faq-item.open {
+        border-color: var(--green);
+      }
+      .faq-question {
+        padding: 18px 22px;
+        font-family: var(--ff-body);
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        user-select: none;
+      }
+      .faq-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--gray-100);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.18s, transform 0.28s var(--ease);
+      }
+      .faq-icon svg {
+        width: 13px;
+        height: 13px;
+        stroke: var(--gray-600);
+        fill: none;
+        stroke-width: 2.5;
+        transition: stroke 0.18s;
+      }
+      .faq-item.open .faq-icon {
+        background: var(--green);
+        transform: rotate(45deg);
+      }
+      .faq-item.open .faq-icon svg {
+        stroke: white;
+      }
+      .faq-answer {
+        font-size: 14.5px;
+        color: var(--gray-600);
+        line-height: 1.75;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s var(--ease-out), padding 0.3s;
+      }
+      .faq-item.open .faq-answer {
+        max-height: 280px;
+        padding: 0 22px 20px;
+      }
+
+      /*MODAL*/
+      .modal-section {
+        margin-bottom: 22px;
+      }
+      .modal-section-label {
+        font-family: var(--ff-body);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 10px;
+      }
+      .modal-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .modal-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        font-size: 14px;
+        color: var(--gray-600);
+        line-height: 1.55;
+      }
+      .modal-list li::before {
+        content: "✓";
+        color: var(--success);
+        font-weight: 700;
+        font-size: 12px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .modal-list.cross li::before {
+        content: "✗";
+        color: var(--danger);
+      }
+
+      /*CUSTOM CARD*/
+      .custom-card {
+        background: linear-gradient(135deg, var(--green-dark), var(--green));
+        border-radius: var(--r-lg);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        border: none;
+      }
+      .custom-card::after {
+        content: "";
+        position: absolute;
+        right: -30px;
+        bottom: -30px;
+        width: 130px;
+        height: 130px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+      }
+      .custom-card h3 {
+        font-family: var(--ff-head);
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+      .custom-card p {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.7;
+        margin-bottom: 22px;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+      }
+      .btn-custom {
+        width: 100%;
+        padding: 13px;
+        border-radius: var(--r-full);
+        background: white;
+        color: var(--green);
+        font-family: var(--ff-body);
+        font-size: 13px;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+        transition: background 0.2s, color 0.2s;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-custom:hover {
+        background: var(--gold-lt);
+        color: var(--ink);
+      }
+      .section-pad {
+        padding: 80px 0;
+      }
+      .section-pad-sm {
+        padding: 56px 0;
+      }
+
+      @media (max-width: 900px) {
+        .reach-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .reach-card.tall {
+          grid-column: span 2;
+        }
+        .exchange-rate-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .exchange-full {
+          padding: 32px 24px;
+        }
+        .svc-tray {
+          padding: 24px 18px;
+        }
+      }
+      @media (max-width: 600px) {
+        .reach-grid {
+          grid-template-columns: 1fr;
+        }
+        .reach-card.tall {
+          grid-column: span 1;
+        }
+        .tier-tabs {
+          width: 100%;
+        }
+        .tier-tab {
+          flex: 1;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader">
+      <svg
+        class="preloader-plane"
+        width="60"
+        height="60"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--gold-lt)"
+        stroke-width="1.4"
+      >
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+      </svg>
+      <div class="preloader-logo">OG <span>Kantinka</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+    <div id="scroll-progress"><div id="scroll-progress-bar"></div></div>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+    </button>
+    <div id="toast" role="alert" aria-live="polite"></div>
+    <div class="wa-float">
+      <div class="wa-tooltip">Chat on WhatsApp</div>
+      <a
+        href="https://wa.me/233XXXXXXXXX"
+        class="wa-btn"
+        aria-label="WhatsApp"
+        target="_blank"
+        rel="noopener"
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M11.95 1C5.925 1 1 5.925 1 11.95c0 2.111.55 4.086 1.515 5.804L1 23l5.404-1.476A10.913 10.913 0 0 0 11.95 22.9C17.975 22.9 23 17.975 23 11.95 23 5.925 17.975 1 11.95 1z"
+          /></svg
+      ></a>
+    </div>
+    <div id="cookieBanner" role="dialog">
+      <p class="cookie-text">
+        We use cookies to improve your experience.
+        <a href="#">Privacy Policy</a>
+      </p>
+      <div class="cookie-btns">
+        <button class="btn-cookie-accept" id="cookieAccept">Accept All</button
+        ><button class="btn-cookie-decline" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+
+    <nav class="site-nav" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo-wrap"
+          ><div class="nav-logo-mark"><span>OK</span></div>
+          <div class="nav-brand">
+            OG Kantinka<small>Travel Consult</small>
+          </div></a
+        >
+        <div class="nav-links">
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="services.html" class="active">Services</a>
+          <a href="packages.html">Packages</a
+          ><a href="destinations.html">Destinations</a>
+          <a href="contact.html">Contact</a><a href="blog.html">Blog</a>
+        </div>
+        <a href="contact.html" class="btn-nav">Book Appointment</a>
+        <button
+          class="burger"
+          id="burger"
+          onclick="toggleMenu()"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="index.html" onclick="closeMenu()">Home</a
+      ><a href="about.html" onclick="closeMenu()">About</a>
+      <a href="services.html" class="active" onclick="closeMenu()">Services</a
+      ><a href="packages.html" onclick="closeMenu()">Packages</a>
+      <a href="destinations.html" onclick="closeMenu()">Destinations</a
+      ><a href="contact.html" onclick="closeMenu()">Contact</a>
+      <a href="blog.html" onclick="closeMenu()">Blog</a>
+      <a href="contact.html" class="btn-nav" onclick="closeMenu()"
+        >Book Appointment</a
+      >
+    </nav>
+
+    <main>
+      <header class="page-hero">
+        <div class="page-hero-bg">
+          <img
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1400&auto=format&fit=crop&q=60"
+            alt=""
+            loading="eager"
+            width="1400"
+            height="800"
+          />
+        </div>
+        <div class="page-hero-body">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a><span class="sep">›</span
+            ><span class="current">Services</span>
+          </div>
+          <div class="page-eyebrow">What We Offer</div>
+          <h1 class="page-hero-title">
+            Comprehensive Travel &amp;<br /><span>Business Solutions</span>
+          </h1>
+          <p class="page-hero-sub">
+            From leisure tours to international work placement and everything in
+            between — all under one trusted roof in Kumasi, Ghana.
+          </p>
+        </div>
+      </header>
+
+      <!-- ALL SERVICES GRID -->
+      <section
+        class="section section-white"
+        aria-labelledby="svc-grid-heading"
+        id="all-services"
+      >
+        <div class="container">
+          <div class="section-header reveal" style="margin-bottom: 36px">
+            <div class="section-eyebrow">All Services</div>
+            <h2 class="section-heading" id="svc-grid-heading">
+              Everything Under <em>One Roof</em>
+            </h2>
+            <p class="section-sub" style="margin-top: 10px">
+              Click "More Info" on any service to see documents required,
+              pricing and what's covered.
+            </p>
+          </div>
+          <div class="svc-tray">
+            <div class="svc-auto-grid">
+              <!-- 1 Visa -->
+              <article class="svc-card reveal d1" id="visa">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Visa Assistance</h3>
+                <p class="svc-card-desc">
+                  Tourist, business, student, work and transit visa processing
+                  for UAE, UK, USA, Schengen, Canada, Australia and more. 98%
+                  first-attempt approval rate.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">USA</span><span class="svc-tag">UK</span
+                  ><span class="svc-tag">Canada</span
+                  ><span class="svc-tag">Schengen</span
+                  ><span class="svc-tag">UAE</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('visa')">
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Visa Assistance')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 2 Flights -->
+              <article class="svc-card reveal d2" id="flights">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Flight Ticketing</h3>
+                <p class="svc-card-desc">
+                  Domestic and international flight bookings at competitive
+                  fares. We search all airlines to get you the best deal —
+                  economy, business and first class.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">Economy</span
+                  ><span class="svc-tag">Business</span
+                  ><span class="svc-tag">First Class</span
+                  ><span class="svc-tag">Charter</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('flights')">
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Flight Ticketing')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 3 Hotels -->
+              <article class="svc-card reveal d3" id="hotels">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Hotel Booking</h3>
+                <p class="svc-card-desc">
+                  Hotel reservations worldwide — budget guesthouses to 5-star
+                  luxury resorts. Best available rates with no booking fee and
+                  free cancellation options.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">Budget</span
+                  ><span class="svc-tag">3-Star</span
+                  ><span class="svc-tag">5-Star</span
+                  ><span class="svc-tag">Resort</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('hotels')">
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Hotel Booking')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 4 Insurance -->
+              <article class="svc-card reveal d1" id="insurance">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Travel Insurance</h3>
+                <p class="svc-card-desc">
+                  Comprehensive travel insurance covering medical emergencies,
+                  trip cancellation, lost luggage, flight delays and personal
+                  liability. Required for Schengen visas.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">Medical</span
+                  ><span class="svc-tag">Trip Cancel</span
+                  ><span class="svc-tag">Luggage</span
+                  ><span class="svc-tag">Schengen</span>
+                </div>
+                <div class="svc-actions">
+                  <button
+                    class="btn-more-info"
+                    onclick="openModal('insurance')"
+                  >
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Travel Insurance')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 5 Passport -->
+              <article class="svc-card reveal d2" id="passport">
+                <span
+                  style="
+                    position: absolute;
+                    top: 12px;
+                    right: 12px;
+                    background: var(--gold);
+                    color: var(--ink);
+                    font-family: var(--ff-body);
+                    font-size: 10px;
+                    font-weight: 700;
+                    padding: 3px 10px;
+                    border-radius: var(--r-full);
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                  "
+                  >Select Tier</span
+                >
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Passport Application</h3>
+                <div class="tier-tabs" style="margin-bottom: 14px">
+                  <button
+                    class="tier-tab active"
+                    onclick="selectSvcTier('pp','regular',this)"
+                  >
+                    Regular
+                  </button>
+                  <button
+                    class="tier-tab"
+                    onclick="selectSvcTier('pp','premium',this)"
+                  >
+                    ⚡ Express
+                  </button>
+                </div>
+                <div class="tier-panel active" id="pp-regular">
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Processing time</span
+                    ><span class="tier-detail-val">4–6 weeks</span>
+                  </div>
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Service fee</span
+                    ><span class="tier-detail-val green">GH₵ 400</span>
+                  </div>
+                </div>
+                <div class="tier-panel" id="pp-premium">
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Processing time</span
+                    ><span class="tier-detail-val">1–2 weeks</span>
+                  </div>
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Service fee</span
+                    ><span class="tier-detail-val red">GH₵ 750</span>
+                  </div>
+                  <div
+                    class="tier-detail-row"
+                    style="border: none; padding-top: 6px"
+                  >
+                    <span style="font-size: 11.5px; color: var(--gray-400)"
+                      >Priority queue + dedicated officer</span
+                    >
+                  </div>
+                </div>
+                <div class="svc-actions" style="margin-top: 14px">
+                  <button class="btn-more-info" onclick="openModal('passport')">
+                    More Info &amp; Docs</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Passport Application')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 6 Birth Certificate -->
+              <article class="svc-card reveal d3" id="birthcert">
+                <span
+                  style="
+                    position: absolute;
+                    top: 12px;
+                    right: 12px;
+                    background: var(--gold);
+                    color: var(--ink);
+                    font-family: var(--ff-body);
+                    font-size: 10px;
+                    font-weight: 700;
+                    padding: 3px 10px;
+                    border-radius: var(--r-full);
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                  "
+                  >Select Tier</span
+                >
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M9 11l3 3L22 4" />
+                    <path
+                      d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                    />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Birth Certificate Processing</h3>
+                <div class="tier-tabs" style="margin-bottom: 14px">
+                  <button
+                    class="tier-tab active"
+                    onclick="selectSvcTier('bc','regular',this)"
+                  >
+                    Regular
+                  </button>
+                  <button
+                    class="tier-tab"
+                    onclick="selectSvcTier('bc','premium',this)"
+                  >
+                    ⚡ Express
+                  </button>
+                </div>
+                <div class="tier-panel active" id="bc-regular">
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Processing time</span
+                    ><span class="tier-detail-val">3–5 weeks</span>
+                  </div>
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Service fee</span
+                    ><span class="tier-detail-val green">GH₵ 300</span>
+                  </div>
+                </div>
+                <div class="tier-panel" id="bc-premium">
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Processing time</span
+                    ><span class="tier-detail-val">1–2 weeks</span>
+                  </div>
+                  <div class="tier-detail-row">
+                    <span class="tier-detail-lbl">Service fee</span
+                    ><span class="tier-detail-val red">GH₵ 550</span>
+                  </div>
+                  <div
+                    class="tier-detail-row"
+                    style="border: none; padding-top: 6px"
+                  >
+                    <span style="font-size: 11.5px; color: var(--gray-400)"
+                      >Priority processing + WhatsApp updates</span
+                    >
+                  </div>
+                </div>
+                <div class="svc-actions" style="margin-top: 14px">
+                  <button
+                    class="btn-more-info"
+                    onclick="openModal('birthcert')"
+                  >
+                    More Info &amp; Docs</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Birth Certificate Processing')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 7 Airport Transfer -->
+              <article class="svc-card reveal d1" id="transfer">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="1" y="3" width="15" height="13" rx="1" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Airport Transfer</h3>
+                <p class="svc-card-desc">
+                  Reliable, comfortable airport pickup and drop-off at Kotoka
+                  International Airport. Air-conditioned vehicles, meet &amp;
+                  greet service, 24/7 availability.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">KIA Accra</span
+                  ><span class="svc-tag">Meet &amp; Greet</span
+                  ><span class="svc-tag">24/7</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('transfer')">
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Airport Transfer')"
+                  >
+                    Book Transfer
+                  </button>
+                </div>
+              </article>
+
+              <!-- 8 Car Rental -->
+              <article class="svc-card reveal d2">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"
+                    />
+                    <rect x="9" y="11" width="14" height="10" rx="2" />
+                    <circle cx="12" cy="21" r="1" />
+                    <circle cx="20" cy="21" r="1" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Car Rental & Automobile Sales</h3>
+                <p class="svc-card-desc">
+                  Self-drive or chauffeured car hire for leisure and business
+                  trips. Also quality used and imported vehicles for sale —
+                  Japan, UK and USA sourced.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">Self-Drive</span
+                  ><span class="svc-tag">Chauffeur</span
+                  ><span class="svc-tag">Car Sales</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('cars')">
+                    More Info & Prices
+                  </button>
+                  <button class="btn-get-started" data-target="cars">
+                    View Inventory
+                  </button>
+                  <button
+                    class="btn-get-started"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 9 Medical Tourism -->
+              <article class="svc-card reveal d3">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Medical Tourism</h3>
+                <p class="svc-card-desc">
+                  Facilitation of medical travel to India, Thailand, Turkey and
+                  UK for specialist treatments. Includes visa, flights, hospital
+                  liaison and accommodation.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">India</span
+                  ><span class="svc-tag">Thailand</span
+                  ><span class="svc-tag">Turkey</span
+                  ><span class="svc-tag">UK</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('medical')">
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Medical Tourism')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- 10 Corporate -->
+              <article class="svc-card reveal d1">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Corporate Travel Management</h3>
+                <p class="svc-card-desc">
+                  End-to-end corporate travel solutions — bulk flight bookings,
+                  conference packages, executive accommodation, travel policy
+                  management and invoicing.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">Business Travel</span
+                  ><span class="svc-tag">Conferences</span
+                  ><span class="svc-tag">Bulk Booking</span>
+                </div>
+                <div class="svc-actions">
+                  <button
+                    class="btn-more-info"
+                    onclick="openModal('corporate')"
+                  >
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Corporate Travel')"
+                  >
+                    Get a Quote
+                  </button>
+                </div>
+              </article>
+
+              <!-- 11 Import/Export -->
+              <article class="svc-card reveal d2">
+                <div class="svc-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="1" y="3" width="13" height="8" />
+                    <polygon points="1 11 5 20 19 20 23 11" />
+                  </svg>
+                </div>
+                <h3 class="svc-card-title">Import &amp; Export Services</h3>
+                <p class="svc-card-desc">
+                  Freight forwarding, customs clearing and international
+                  shipping by sea and air. Major global ports to Ghana and back
+                  for businesses and individuals.
+                </p>
+                <div class="svc-tags">
+                  <span class="svc-tag">Sea Freight</span
+                  ><span class="svc-tag">Air Freight</span
+                  ><span class="svc-tag">Customs</span>
+                </div>
+                <div class="svc-actions">
+                  <button class="btn-more-info" onclick="openModal('import')">
+                    More Info &amp; Prices</button
+                  ><button
+                    class="btn-get-started"
+                    onclick="goContact('Import & Export')"
+                  >
+                    Get Started
+                  </button>
+                </div>
+              </article>
+
+              <!-- Custom -->
+              <div class="custom-card reveal d3">
+                <h3>Need a Custom Solution?</h3>
+                <p>
+                  Can't find exactly what you need? Our consultants will tailor
+                  a solution for your unique situation — no matter how complex.
+                </p>
+                <button
+                  class="btn-custom"
+                  onclick="location.href='contact.html'"
+                >
+                  Schedule a Free Call
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cars -->
+      <section
+        class="section section-white"
+        id="cars"
+        style="background: var(--off-white)"
+      >
+        <div class="container">
+          <div class="section-header reveal" style="margin-bottom: 36px">
+            <div class="section-eyebrow">Automobile</div>
+            <h2 class="section-heading">Car &amp; Automobile Sales</h2>
+            <p class="section-sub" style="margin-top: 10px">
+              Quality vehicles for every need and budget — imported and locally
+              available models.
+            </p>
+          </div>
+          <div class="car-grid">
+            <div class="car-card reveal reveal-delay-1">
+              <img
+                src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500&q=80"
+                alt="Toyota Land Cruiser"
+                loading="lazy"
+              />
+              <div class="car-card-body">
+                <div class="card-tag">SUV</div>
+                <h3 style="font-size: 1rem">Toyota Land Cruiser</h3>
+                <div class="car-card-specs">
+                  <span class="car-spec">2022</span
+                  ><span class="car-spec">Petrol</span
+                  ><span class="car-spec">Automatic</span
+                  ><span class="car-spec">4WD</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--mid-gray)">
+                  Premium SUV, perfect for both city and off-road. Excellent
+                  condition, full service history.
+                </p>
+                <div class="car-card-price">GHS 420,000</div>
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 9px 18px; font-size: 0.85rem"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="car-card reveal reveal-delay-2">
+              <img
+                src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=500&q=80"
+                alt="BMW Series 3"
+                loading="lazy"
+              />
+              <div class="car-card-body">
+                <div class="card-tag">Sedan</div>
+                <h3 style="font-size: 1rem">BMW 3 Series</h3>
+                <div class="car-card-specs">
+                  <span class="car-spec">2021</span
+                  ><span class="car-spec">Petrol</span
+                  ><span class="car-spec">Automatic</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--mid-gray)">
+                  Executive sedan with sport trim. Low mileage, well maintained.
+                  Perfect executive vehicle.
+                </p>
+                <div class="car-card-price">GHS 310,000</div>
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 9px 18px; font-size: 0.85rem"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="car-card reveal reveal-delay-3">
+              <img
+                src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&q=80"
+                alt="Toyota Corolla"
+                loading="lazy"
+              />
+              <div class="car-card-body">
+                <div class="card-tag">Saloon</div>
+                <h3 style="font-size: 1rem">Toyota Corolla Cross</h3>
+                <div class="car-card-specs">
+                  <span class="car-spec">2023</span
+                  ><span class="car-spec">Hybrid</span
+                  ><span class="car-spec">Automatic</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--mid-gray)">
+                  Fuel-efficient hybrid crossover. Ideal for daily commuting.
+                  Brand new, full warranty.
+                </p>
+                <div class="car-card-price">GHS 195,000</div>
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 9px 18px; font-size: 0.85rem"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="car-card reveal reveal-delay-1">
+              <img
+                src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=500&q=80"
+                alt="Mercedes GLC"
+                loading="lazy"
+              />
+              <div class="car-card-body">
+                <div class="card-tag">Luxury SUV</div>
+                <h3 style="font-size: 1rem">Mercedes GLC 300</h3>
+                <div class="car-card-specs">
+                  <span class="car-spec">2022</span
+                  ><span class="car-spec">Diesel</span
+                  ><span class="car-spec">Automatic</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--mid-gray)">
+                  Luxury SUV with panoramic roof, leather seats, and premium
+                  sound system. Excellent condition.
+                </p>
+                <div class="car-card-price">GHS 480,000</div>
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 9px 18px; font-size: 0.85rem"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="car-card reveal reveal-delay-2">
+              <img
+                src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80"
+                alt="Pickup Truck"
+                loading="lazy"
+              />
+              <div class="car-card-body">
+                <div class="card-tag">Pickup</div>
+                <h3 style="font-size: 1rem">Toyota Hilux Revo</h3>
+                <div class="car-card-specs">
+                  <span class="car-spec">2023</span
+                  ><span class="car-spec">Diesel</span
+                  ><span class="car-spec">Manual</span
+                  ><span class="car-spec">4x4</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--mid-gray)">
+                  Heavy-duty pickup truck for commercial and personal use.
+                  Excellent load capacity and fuel efficiency.
+                </p>
+                <div class="car-card-price">GHS 260,000</div>
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 9px 18px; font-size: 0.85rem"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="car-card reveal reveal-delay-3">
+              <img
+                src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=500&q=80"
+                alt="Honda CRV"
+                loading="lazy"
+              />
+              <div class="car-card-body">
+                <div class="card-tag">Crossover</div>
+                <h3 style="font-size: 1rem">Honda CR-V</h3>
+                <div class="car-card-specs">
+                  <span class="car-spec">2022</span
+                  ><span class="car-spec">Petrol</span
+                  ><span class="car-spec">CVT</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--mid-gray)">
+                  Family-friendly crossover with spacious interior, Honda
+                  Sensing safety suite, and great fuel economy.
+                </p>
+                <div class="car-card-price">GHS 225,000</div>
+                <div style="display: flex; gap: 10px; margin-top: 12px">
+                  <button
+                    class="btn btn-primary"
+                    style="padding: 9px 18px; font-size: 0.85rem"
+                    onclick="goContact('Car Rental & Sales')"
+                  >
+                    Enquire
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center" style="margin-top: 32px">
+            <p
+              style="
+                color: var(--mid-gray);
+                font-size: 0.9rem;
+                margin-bottom: 12px;
+              "
+            >
+              Don't see what you're looking for? Contact us — we can source any
+              model.
+            </p>
+            <button
+              class="btn-get-started"
+              onclick="goContact('Car Rental & Sales')"
+            >
+              Request a Specific Model
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONEY EXCHANGE -->
+      <section
+        class="section section-tinted"
+        aria-labelledby="exchange-section-heading"
+        id="exchange"
+      >
+        <div class="container">
+          <div class="section-header reveal" style="margin-bottom: 32px">
+            <div class="section-eyebrow">Financial Services</div>
+            <h2 class="section-heading" id="exchange-section-heading">
+              💱 Money Exchange <em>Services</em>
+            </h2>
+          </div>
+          <div class="exchange-full reveal">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 40px;
+                flex-wrap: wrap;
+                position: relative;
+                z-index: 1;
+              "
+            >
+              <div style="flex: 1; min-width: 260px">
+                <h3
+                  style="
+                    font-family: var(--ff-head);
+                    font-size: 1.5rem;
+                    font-weight: 800;
+                    color: white;
+                    margin-bottom: 10px;
+                  "
+                >
+                  Exchange Cedis — Fast &amp; Competitive
+                </h3>
+                <p
+                  style="
+                    font-size: 14.5px;
+                    color: rgba(255, 255, 255, 0.72);
+                    line-height: 1.75;
+                    margin-bottom: 20px;
+                  "
+                >
+                  Need cash in Dollars, Euros or Dirhams before your trip?
+                  Converting foreign currency when you return? We offer live
+                  competitive rates with no hidden charges.
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                  <a
+                    href="#"
+                    onclick="openRatesModal(event)"
+                    class="btn btn-outline-white btn-md"
+                    >See Live Rates
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                      <polyline points="17 6 23 6 23 12" /></svg
+                  ></a>
+                  <a
+                    href="contact.html"
+                    class="btn btn-green btn-md"
+                    style="background: white; color: var(--green)"
+                    >Book Exchange</a
+                  >
+                </div>
+              </div>
+              <div style="flex: 1; min-width: 260px">
+                <div class="exchange-rate-grid">
+                  <div class="rate-card">
+                    <div class="rate-flag">🇺🇸</div>
+                    <div class="rate-code">USD</div>
+                    <div class="rate-name">US Dollar</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇪🇺</div>
+                    <div class="rate-code">EUR</div>
+                    <div class="rate-name">Euro</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇬🇧</div>
+                    <div class="rate-code">GBP</div>
+                    <div class="rate-name">Pound</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇦🇪</div>
+                    <div class="rate-code">AED</div>
+                    <div class="rate-name">Dirham</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇨🇦</div>
+                    <div class="rate-code">CAD</div>
+                    <div class="rate-name">Canadian $</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇶🇦</div>
+                    <div class="rate-code">QAR</div>
+                    <div class="rate-name">Qatari Riyal</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇷🇴</div>
+                    <div class="rate-code">RON</div>
+                    <div class="rate-name">Romanian Leu</div>
+                  </div>
+                  <div class="rate-card">
+                    <div class="rate-flag">🇰🇼</div>
+                    <div class="rate-code">KWD</div>
+                    <div class="rate-name">Kuwaiti Dinar</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOBAL REACH -->
+      <section class="section section-white" aria-labelledby="reach-heading">
+        <div class="container">
+          <div
+            class="section-header reveal"
+            style="
+              display: flex;
+              align-items: flex-end;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 16px;
+            "
+          >
+            <div>
+              <div class="section-eyebrow">Global Reach</div>
+              <h2 class="section-heading" id="reach-heading">
+                Active in <em>Key Markets</em>
+              </h2>
+            </div>
+            <a href="destinations.html" class="btn btn-ghost btn-md"
+              >All Destinations
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" /></svg
+            ></a>
+          </div>
+          <div class="reach-grid">
+            <div class="reach-card tall reveal-left">
+              <img
+                src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&auto=format&fit=crop&q=75"
+                alt="Dubai UAE skyline"
+                loading="lazy"
+                width="900"
+                height="600"
+              />
+              <div class="reach-overlay"></div>
+              <div class="reach-body">
+                <span class="reach-cat">Premium Work Destination</span>
+                <h3 class="reach-name">Dubai, UAE</h3>
+              </div>
+            </div>
+            <div class="reach-card reveal d1">
+              <img
+                src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&auto=format&fit=crop&q=75"
+                alt="Paris France Eiffel Tower"
+                loading="lazy"
+                width="600"
+                height="400"
+              />
+              <div class="reach-overlay"></div>
+              <div class="reach-body">
+                <span class="reach-cat">Europe Tours</span>
+                <h3 class="reach-name">Paris, France</h3>
+              </div>
+            </div>
+            <div class="reach-card reveal d2">
+              <img
+                src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=600&auto=format&fit=crop&q=75"
+                alt="New York City USA"
+                loading="lazy"
+                width="600"
+                height="400"
+              />
+              <div class="reach-overlay"></div>
+              <div class="reach-body">
+                <span class="reach-cat">Study &amp; Tour</span>
+                <h3 class="reach-name">New York, USA</h3>
+              </div>
+            </div>
+            <div class="reach-card reveal d1">
+              <img
+                src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=600&auto=format&fit=crop&q=75"
+                alt="Romania Europe"
+                loading="lazy"
+                width="600"
+                height="400"
+              />
+              <div class="reach-overlay"></div>
+              <div class="reach-body">
+                <span class="reach-cat">EU Work Placement</span>
+                <h3 class="reach-name">Romania</h3>
+              </div>
+            </div>
+            <div class="reach-card reveal d2">
+              <img
+                src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=600&auto=format&fit=crop&q=75"
+                alt="London United Kingdom"
+                loading="lazy"
+                width="600"
+                height="400"
+              />
+              <div class="reach-overlay"></div>
+              <div class="reach-body">
+                <span class="reach-cat">Study Abroad</span>
+                <h3 class="reach-name">United Kingdom</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-cream" aria-labelledby="faq-heading">
+        <div class="container-sm">
+          <div class="section-header centered reveal">
+            <div class="section-eyebrow red">Common Questions</div>
+            <h2 class="section-heading" id="faq-heading">
+              Frequently Asked <em class="red">Questions</em>
+            </h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">
+                How long does visa processing take?
+                <div class="faq-icon">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                Processing times vary by destination. UAE tourist visas
+                typically take 3–5 working days. UK and Schengen visas take
+                10–15 working days. USA visas depend on interview availability.
+                We give you a realistic timeline during your free consultation.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">
+                Do I pay before or after my visa is approved?
+                <div class="faq-icon">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                Our service fee is paid upfront to begin the application
+                process. Embassy fees are separate and non-refundable — these go
+                directly to the embassy. We are fully transparent about all
+                costs from the start, with no hidden charges.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">
+                What happens if my visa is refused?
+                <div class="faq-icon">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                We maintain a 98% success rate. In the rare case of refusal, we
+                analyse the reason and advise on next steps — reapplication
+                strategy, document strengthening, or alternative routes. We
+                support you through reapplication at a reduced rate.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">
+                Do you guarantee job placement abroad?
+                <div class="faq-icon">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                Yes — all work abroad placements are with verified employers.
+                You will see your employment contract before paying any
+                processing fees. We do not collect money for jobs that don't
+                exist. Your safety is our highest priority.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">
+                What currencies can I exchange at your office?
+                <div class="faq-icon">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                We exchange USD, EUR, GBP, AED, CAD, QAR, RON, KWD and more.
+                Rates are updated daily. The minimum exchange amount is GH₵ 500
+                equivalent. Contact us or visit our Tafo branch for the latest
+                rates.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+              <div class="faq-question">
+                Can I book a consultation online?
+                <div class="faq-icon">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-answer">
+                Yes! Visit our Contact page to book a consultation online using
+                our real-time calendar. Choose your preferred date, time and
+                branch. Saturday consultations are free. Walk-ins are also
+                welcome during office hours.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM CTA -->
+      <section
+        style="background: var(--green-dark); padding: 72px 0"
+        aria-labelledby="svc-cta"
+      >
+        <div class="container" style="text-align: center">
+          <div class="reveal">
+            <span class="pill pill-gold" style="margin-bottom: 20px"
+              >Free Consultation Available</span
+            >
+            <h2
+              class="section-heading section-heading-white"
+              id="svc-cta"
+              style="max-width: 680px; margin: 0 auto 16px"
+            >
+              Not Sure Which Service?<br /><em>We'll Guide You.</em>
+            </h2>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.62);
+                font-size: 16px;
+                line-height: 1.75;
+                max-width: 500px;
+                margin: 0 auto 36px;
+              "
+            >
+              Book a free 30-minute consultation at our Tafo or New Edubiase
+              branch. We assess your situation and recommend the best path
+              forward.
+            </p>
+            <div
+              style="
+                display: flex;
+                justify-content: center;
+                gap: 14px;
+                flex-wrap: wrap;
+              "
+            >
+              <a
+                href="contact.html"
+                class="btn btn-green btn-xl"
+                style="background: var(--gold); color: var(--ink)"
+                >Book Free Consultation
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg
+              ></a>
+              <a href="packages.html" class="btn btn-outline-white btn-xl"
+                >View Packages</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SERVICE INFO MODAL -->
+    <div
+      class="modal-overlay"
+      id="infoModal"
+      onclick="if(event.target.id==='infoModal')closeModal()"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title" id="modalTitle"></div>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+      </div>
+    </div>
+
+    <!-- EXCHANGE RATE MODAL -->
+    <div
+      class="modal-overlay"
+      id="ratesModal"
+      onclick="if(event.target.id==='ratesModal')closeRatesModal()"
+    >
+      <div class="modal-box" style="max-width: 580px">
+        <div class="modal-header">
+          <div class="modal-title">💱 Live Exchange Rates (GHS)</div>
+          <button class="modal-close" onclick="closeRatesModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <p
+            style="
+              font-size: 13.5px;
+              color: var(--gray-500);
+              margin-bottom: 20px;
+            "
+          >
+            Indicative rates fetched live. Contact us for confirmed transaction
+            rates. Minimum exchange: GH₵ 500 equivalent.
+          </p>
+          <div
+            id="ratesGrid"
+            style="display: grid; grid-template-columns: 1fr; gap: 10px"
+          ></div>
+          <div
+            style="display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap"
+          >
+            <a
+              href="contact.html"
+              class="btn btn-green btn-md"
+              style="flex: 1; text-align: center"
+              >Book Exchange Appointment</a
+            >
+            <a
+              href="https://wa.me/233XXXXXXXXX?text=Hello%2C%20I%20want%20to%20exchange%20currency"
+              target="_blank"
+              class="btn btn-ghost btn-md"
+              style="flex: 1; text-align: center"
+              >WhatsApp Us</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-wrap">
+              <div class="footer-logo-mark">OK</div>
+              <div>
+                <div class="footer-brand-name">OG Kantinka Travel Consult</div>
+                <div class="footer-brand-sub">Your Journey, Our Expertise</div>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Ghana's trusted travel &amp; migration experts. Two branches in
+              the Ashanti Region.
+            </p>
+            <div class="footer-socials">
+              <a class="footer-social-btn" href="#" aria-label="Facebook"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg></a
+              ><a class="footer-social-btn" href="#" aria-label="Instagram"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a
+              ><a class="footer-social-btn" href="#" aria-label="WhatsApp"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-heading">Quick Links</div>
+            <nav class="footer-links">
+              <a href="index.html">Home</a><a href="about.html">About Us</a
+              ><a href="services.html">Services</a
+              ><a href="packages.html">Packages</a
+              ><a href="destinations.html">Destinations</a
+              ><a href="contact.html">Book Appointment</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Services</div>
+            <nav class="footer-links">
+              <a href="#visa">Visa Assistance</a
+              ><a href="#flights">Flight Ticketing</a
+              ><a href="#hotels">Hotel Booking</a
+              ><a href="#insurance">Travel Insurance</a
+              ><a href="#passport">Passport &amp; Docs</a
+              ><a href="#exchange">Money Exchange</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Contact</div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong
+                  style="
+                    color: rgba(255, 255, 255, 0.72);
+                    font-size: 13px;
+                    display: block;
+                  "
+                  >Tafo, Kumasi</strong
+                ><span style="font-size: 12px">Mon–Fri 8am–6pm</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.35 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                /></svg
+              >+233 XX XXX XXXX
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2026 OG Kantinka Travel Consult. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      /*SERVICE MODAL DATA*/
+      const serviceData = {
+        visa: {
+          title: "📋 Visa Assistance",
+          desc: "Tourist, business, student, work and transit visas. UAE, UK, USA, Schengen, Canada and more. 98% approval rate.",
+          sections: [
+            {
+              label: "Service Fees (GH₵)",
+              items: [
+                "UAE Tourist Visa — GH₵ 600",
+                "UK Visitor Visa — GH₵ 900",
+                "Schengen Visa — GH₵ 850",
+                "USA Tourist Visa — GH₵ 1,200",
+                "Canada Visit Visa — GH₵ 1,000",
+              ],
+            },
+            {
+              label: "Documents Required",
+              items: [
+                "Valid Ghanaian Passport (min. 6 months validity)",
+                "Passport-size photographs (white background)",
+                "Bank statement (3–6 months)",
+                "Proof of accommodation / hotel booking",
+                "Return flight itinerary",
+                "Travel insurance certificate",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Embassy visa fees (paid separately)",
+                "Refusals due to incorrect client documents",
+                "Embassy interview transport",
+              ],
+            },
+          ],
+        },
+        flights: {
+          title: "✈️ Flight Ticketing",
+          desc: "Domestic and international flights at competitive fares. All airlines searched to get you the best deal.",
+          sections: [
+            {
+              label: "What We Handle",
+              items: [
+                "One-way, return and multi-city bookings",
+                "Economy, business and first class",
+                "Domestic routes within Ghana",
+                "Group bookings (10+ passengers at discounted rates)",
+                "Open-jaw and flexible date searches",
+              ],
+            },
+            {
+              label: "Airlines We Book",
+              items: [
+                "Ethiopian Airlines · Kenya Airways",
+                "British Airways · Air France · KLM",
+                "Emirates · Qatar Airways · Turkish",
+                "Ghana Airlines · Africa World Airlines",
+                "And 200+ others through GDS",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Airline-imposed baggage fees (standard rules apply)",
+                "Seat upgrades requested after ticketing",
+                "Name change fees after ticketing",
+              ],
+            },
+          ],
+        },
+        hotels: {
+          title: "🏨 Hotel Booking",
+          desc: "Worldwide hotel reservations — budget to 5-star. Best available rates, no booking fee.",
+          sections: [
+            {
+              label: "What We Handle",
+              items: [
+                "Budget guesthouses and B&Bs from GH₵ 150/night",
+                "Mid-range 3-star hotels from GH₵ 500/night",
+                "Luxury 5-star resorts from GH₵ 1,500/night",
+                "Apartment and serviced residence bookings",
+                "Long-stay corporate accommodation rates",
+              ],
+            },
+            {
+              label: "Benefits",
+              items: [
+                "No booking fee charged by us",
+                "Free cancellation options where available",
+                "Direct billing for corporate clients",
+                "24/7 emergency hotel support",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Hotel-imposed city taxes (paid locally)",
+                "Mini-bar and room service charges",
+                "Incidental holds placed by hotels",
+              ],
+            },
+          ],
+        },
+        insurance: {
+          title: "🛡️ Travel Insurance",
+          desc: "Comprehensive cover for medical emergencies, trip cancellation, lost luggage and delays.",
+          sections: [
+            {
+              label: "Coverage Options",
+              items: [
+                "Single trip — from GH₵ 120 per person",
+                "Annual multi-trip — from GH₵ 800 per year",
+                "Family package — covers 2 adults + 3 children",
+                "Student plans — long-term medical cover abroad",
+                "Schengen-compliant minimum €30,000 medical cover",
+              ],
+            },
+            {
+              label: "What Is Covered",
+              items: [
+                "Emergency medical treatment &amp; evacuation",
+                "Trip cancellation and interruption",
+                "Lost, stolen or delayed baggage",
+                "Flight delays over 4 hours",
+                "Personal liability and legal expenses",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Pre-existing medical conditions (unless declared)",
+                "Adventure sports (unless premium plan)",
+                "Travel to countries on government risk lists",
+              ],
+            },
+          ],
+        },
+        passport: {
+          title: "🛂 Passport Application &amp; Renewal",
+          desc: "Two service tiers — Regular for standard needs, Premium Express for urgent travel.",
+          sections: [
+            {
+              label: "Regular Tier — GH₵ 400",
+              items: [
+                "Processing time: 4–6 weeks",
+                "Standard queue priority",
+                "Full document preparation and review",
+                "Suitable for non-urgent applications",
+              ],
+            },
+            {
+              label: "Premium Express Tier — GH₵ 750",
+              items: [
+                "Processing time: 1–2 weeks",
+                "Priority queue access",
+                "Dedicated officer assigned to your application",
+                "Daily WhatsApp status updates",
+                "Best for urgent travel bookings",
+              ],
+            },
+            {
+              label: "Documents Required (All Tiers)",
+              items: [
+                "Ghana Card (National ID)",
+                "Evidence of citizenship (birth certificate or naturalisation)",
+                "Old passport (for renewal or replacement)",
+                "Two recent passport photographs",
+                "Completed Ghana Immigration Service application form",
+              ],
+            },
+          ],
+        },
+        birthcert: {
+          title: "📜 Birth Certificate Processing",
+          desc: "Late registration, replacement and certified copies. Two tiers available.",
+          sections: [
+            {
+              label: "Regular Tier — GH₵ 300",
+              items: [
+                "Processing time: 3–5 weeks",
+                "Standard queue",
+                "Full document guidance included",
+                "Suitable for non-urgent applications",
+              ],
+            },
+            {
+              label: "Premium Express Tier — GH₵ 550",
+              items: [
+                "Processing time: 1–2 weeks",
+                "Priority processing at Births and Deaths Registry",
+                "Dedicated support officer",
+                "WhatsApp status updates",
+              ],
+            },
+            {
+              label: "Documents Required (All Tiers)",
+              items: [
+                "Parent's Ghana Card (National ID)",
+                "Hospital discharge records or naming ceremony evidence",
+                "Baptismal or school records (if available)",
+                "Parent's marriage certificate (if applicable)",
+                "Two passport photographs of applicant or parent(s)",
+                "Sworn affidavit (for late registration — we assist with this)",
+              ],
+            },
+          ],
+        },
+        transfer: {
+          title: "🚐 Airport Transfer Service",
+          desc: "Reliable, comfortable airport pickup and drop-off. 24/7 availability.",
+          sections: [
+            {
+              label: "Pricing (Kotoka Int'l Airport)",
+              items: [
+                "Standard sedan — from GH₵ 280 one-way",
+                "Executive SUV — from GH₵ 480 one-way",
+                "Minivan (7 seats) — from GH₵ 550 one-way",
+                "Luxury vehicle — on request",
+                "Group coach (20+ pax) — on request",
+              ],
+            },
+            {
+              label: "What Is Included",
+              items: [
+                "Meet &amp; greet at arrivals hall with name board",
+                "Professional, vetted drivers",
+                "Air-conditioned vehicles",
+                "Waiting time (up to 45 mins for flight delays)",
+                "Water and Wi-Fi in vehicle",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Toll charges (added to fare)",
+                "Waiting beyond 45-minute grace period",
+                "Trips outside Greater Accra (priced separately)",
+              ],
+            },
+          ],
+        },
+        cars: {
+          title: "🚗 Car Rental &amp; Automobile Sales",
+          desc: "Self-drive or chauffeured car hire and quality vehicle sales from Japan, UK and USA.",
+          sections: [
+            {
+              label: "Car Hire Rates (per day)",
+              items: [
+                "Economy (Toyota Corolla etc.) — from GH₵ 350/day",
+                "SUV (Toyota RAV4 etc.) — from GH₵ 650/day",
+                "Luxury (Mercedes, BMW) — from GH₵ 1,200/day",
+                "Minibus (14-seater) — from GH₵ 900/day",
+              ],
+            },
+            {
+              label: "Current Vehicle Sales Inventory",
+              items: [
+                "Toyota Camry 2020 — GH₵ 145,000",
+                "Toyota Land Cruiser Prado 2019 — GH₵ 320,000",
+                "Honda CR-V 2021 — GH₵ 195,000",
+                "Mercedes-Benz C200 2018 — GH₵ 275,000",
+                "Custom imports from Japan/UK/USA — price on request",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Fuel (renter's responsibility for hire)",
+                "Vehicle insurance for own-damage (optional add-on)",
+                "Custom import duties (included in sale price)",
+              ],
+            },
+          ],
+        },
+        medical: {
+          title: "🏥 Medical Tourism",
+          desc: "End-to-end medical travel facilitation to India, Thailand, Turkey and UK.",
+          sections: [
+            {
+              label: "What We Handle",
+              items: [
+                "Medical visa application and approval",
+                "Hospital selection and appointment booking",
+                "Return flights and airport transfer",
+                "Accommodation near treatment centre",
+                "Translation and cultural liaison services",
+                "Post-treatment follow-up coordination",
+              ],
+            },
+            {
+              label: "Popular Destinations &amp; Specialties",
+              items: [
+                "India — Orthopaedic, cardiac, cancer, IVF",
+                "Thailand — Cosmetic surgery, dental, wellness",
+                "Turkey — Hair transplant, dental, eye surgery",
+                "UK — Complex specialist referrals and second opinions",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Hospital and treatment costs (arranged directly)",
+                "Medication costs abroad",
+                "Companion travel insurance (arranged separately)",
+              ],
+            },
+          ],
+        },
+        corporate: {
+          title: "💼 Corporate Travel Management",
+          desc: "End-to-end business travel solutions for companies of all sizes.",
+          sections: [
+            {
+              label: "What We Provide",
+              items: [
+                "Dedicated corporate account manager",
+                "Bulk flight and hotel booking with negotiated rates",
+                "Travel policy implementation and management",
+                "Monthly invoicing and detailed expense reports",
+                "24/7 emergency travel support line",
+                "Same-day booking for urgent business trips",
+              ],
+            },
+            {
+              label: "Corporate Benefits",
+              items: [
+                "Discounts of 15–30% vs retail booking",
+                "Flexible cancellation on corporate fares",
+                "Carbon offset reporting for sustainability goals",
+                "Duty-of-care traveller tracking",
+              ],
+            },
+            {
+              label: "Packages",
+              items: [
+                "Starter (up to 10 staff trips/month) — contact for quote",
+                "Business (10–50 staff trips/month) — contact for quote",
+                "Enterprise (50+ trips/month) — contact for quote",
+              ],
+            },
+          ],
+        },
+        import: {
+          title: "📦 Import &amp; Export Services",
+          desc: "Freight forwarding, customs clearing and international shipping by air and sea.",
+          sections: [
+            {
+              label: "What We Handle",
+              items: [
+                "Air freight — fast delivery worldwide",
+                "Sea freight — cost-effective bulk shipping",
+                "Customs declaration and clearance",
+                "Door-to-door delivery coordination",
+                "Business and personal shipments",
+                "Dangerous goods and specialist cargo (on request)",
+              ],
+            },
+            {
+              label: "Documents Required",
+              items: [
+                "Commercial invoice",
+                "Packing list",
+                "Bill of lading or airway bill",
+                "Ghana Customs classification",
+                "Tax Identification Number (TIN)",
+                "Import Declaration Form (IDF)",
+              ],
+            },
+            {
+              label: "What's Not Covered",
+              items: [
+                "Contraband or prohibited goods",
+                "Customs duties and levies (paid by client)",
+                "Damage beyond declared insurance value",
+              ],
+            },
+          ],
+        },
+      };
+
+      function openModal(key) {
+        const d = serviceData[key];
+        if (!d) return;
+        document.getElementById("modalTitle").textContent = d.title;
+        let html = `<p style="font-size:14px;color:var(--gray-600);line-height:1.75;margin-bottom:24px">${d.desc}</p>`;
+        d.sections.forEach((s, i) => {
+          const isCross = s.label.toLowerCase().includes("not covered");
+          html += `<div class="modal-section"><div class="modal-section-label">${
+            s.label
+          }</div><ul class="modal-list${isCross ? " cross" : ""}">${s.items
+            .map((item) => `<li>${item}</li>`)
+            .join("")}</ul></div>`;
+        });
+        document.getElementById("modalBody").innerHTML = html;
+        document.getElementById("modalFooter").innerHTML = `
+      <button class="btn-get-started" style="flex:1;padding:13px;border-radius:var(--r-full)" onclick="goContact('${d.title.replace(
+        /^[^\s]+\s/,
+        ""
+      )}');closeModal()">Get Started</button>
+      <button class="btn-more-info" style="flex:1;padding:13px" onclick="closeModal()">Close</button>`;
+        document.getElementById("infoModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        document.getElementById("infoModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function goContact(service) {
+        sessionStorage.setItem("selectedService", service);
+        location.href = "contact.html";
+      }
+
+      /*TIER SELECTOR*/
+      function selectSvcTier(prefix, tier, btn) {
+        const card = btn.closest(".svc-card");
+        card
+          .querySelectorAll(".tier-tab")
+          .forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        card
+          .querySelectorAll(".tier-panel")
+          .forEach((p) => p.classList.remove("active"));
+        card.querySelector("#" + prefix + "-" + tier).classList.add("active");
+      }
+
+      /*FAQ TOGGLE*/
+      function toggleFAQ(item) {
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item.open")
+          .forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+
+      /*PREFILL FROM SESSION*/
+      (function prefill() {
+        const saved = sessionStorage.getItem("selectedService");
+        if (!saved) return;
+        sessionStorage.removeItem("selectedService");
+      })();
+
+      document.querySelectorAll("[data-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.target;
+          document.getElementById(target).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

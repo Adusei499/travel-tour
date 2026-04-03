@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Destinations | OG Kantinka – Africa, Middle East, Europe, Americas, Asia
+    </title>
+    <meta
+      name="description"
+      content="Explore OG Kantinka's travel destinations — Dubai, Maldives, Cape Town, Paris, New York, Bali, Zanzibar and more. Continent tabs. FIFA 2026 host cities. Request custom destinations."
+    />
+    <link
+      rel="canonical"
+      href="https://www.ogkantinkatravel.com/destinations.html"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b3c'/><text y='.9em' font-size='58' font-family='Georgia,serif' font-weight='900' fill='white' x='10' font-style='italic'>OK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({ publicKey: "wF8MPzlOq-7CRonQt" });
+      })();
+    </script>
+
+    <style>
+      /*STICKY CONTINENT TABS*/
+      .dest-tabs-wrap {
+        position: sticky;
+        top: var(--nav-h);
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--gray-200);
+        padding: 10px 0;
+        box-shadow: var(--shadow-xs);
+      }
+      .dest-tabs {
+        display: flex;
+        gap: 6px;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 32px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .dest-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .dest-tab {
+        padding: 9px 20px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gray-500);
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        background: none;
+        transition: all 0.2s;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .dest-tab:hover {
+        background: var(--green-pale);
+        color: var(--green);
+        border-color: var(--green-wash);
+      }
+      .dest-tab.active {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+        box-shadow: var(--shadow-green);
+      }
+      .tab-panel {
+        display: none;
+        animation: panelFade 0.4s var(--ease-out);
+      }
+      .tab-panel.active {
+        display: block;
+      }
+      @keyframes panelFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /*DEST CARDS*/
+      .dest-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .dest-card {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        background: white;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+      .dest-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-6px);
+      }
+      .dest-card-img {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+      }
+      .dest-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease-out);
+      }
+      .dest-card:hover .dest-card-img img {
+        transform: scale(1.08);
+      }
+      .dest-region {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(15, 31, 19, 0.72);
+        backdrop-filter: blur(8px);
+        color: white;
+        padding: 4px 12px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .dest-ribbon {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+        color: var(--ink);
+        padding: 4px 12px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .dest-card-body {
+        padding: 22px;
+      }
+      .dest-name {
+        font-family: var(--ff-head);
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--ink);
+        margin-bottom: 7px;
+      }
+      .dest-desc {
+        font-size: 13.5px;
+        color: var(--gray-500);
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+      .dest-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid var(--gray-200);
+      }
+      .dest-price {
+        font-family: var(--ff-head);
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--green);
+      }
+      .dest-price small {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--gray-400);
+        font-family: var(--ff-body);
+      }
+      .btn-dest {
+        background: var(--green-wash);
+        color: var(--green);
+        padding: 8px 18px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 12.5px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      .btn-dest:hover {
+        background: var(--green);
+        color: white;
+      }
+
+      /*CAROUSEL*/
+      .carousel-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+      .carousel-nav {
+        display: flex;
+        gap: 8px;
+      }
+      .car-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid var(--gray-200);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+      }
+      .car-btn:hover {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .car-btn svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        pointer-events: none;
+      }
+      .car-btn:hover svg {
+        stroke: white;
+      }
+      .carousel-track {
+        display: flex;
+        gap: 22px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+      .car-item {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        width: min(85vw, 680px);
+      }
+      .car-item.sm {
+        width: min(72vw, 400px);
+      }
+      .car-item .dest-card-img {
+        height: 340px;
+      }
+      .car-item.sm .dest-card-img {
+        height: 240px;
+      }
+
+      /*FIFA HOST CITIES*/
+      .host-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .host-card {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        position: relative;
+        aspect-ratio: 3/4;
+        box-shadow: var(--shadow-md);
+        cursor: pointer;
+        transition: transform 0.4s var(--ease);
+      }
+      .host-card:hover {
+        transform: translateY(-6px) scale(1.01);
+      }
+      .host-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease-out);
+      }
+      .host-card:hover img {
+        transform: scale(1.1);
+      }
+      .host-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 31, 19, 0.96) 0%,
+          rgba(15, 31, 19, 0.2) 55%,
+          transparent 100%
+        );
+      }
+      .host-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: var(--crimson);
+        color: white;
+        padding: 5px 14px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .host-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 24px;
+      }
+      .host-country {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.52);
+        margin-bottom: 5px;
+        font-family: var(--ff-body);
+      }
+      .host-city {
+        font-family: var(--ff-head);
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 8px;
+      }
+      .host-stadiums {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.6;
+        margin-bottom: 14px;
+        font-family: var(--ff-body);
+      }
+      .btn-host {
+        background: var(--green);
+        color: white;
+        padding: 10px 20px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 12.5px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .btn-host:hover {
+        opacity: 0.88;
+      }
+
+      /*CUSTOM DESTINATION*/
+      .custom-box {
+        background: var(--cream-dark);
+        border: 2px dashed var(--green-wash);
+        border-radius: var(--r-xl);
+        padding: 52px 40px;
+        text-align: center;
+        margin-top: 64px;
+      }
+      .custom-form-wrap {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 36px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+        max-width: 680px;
+        margin: 28px auto 0;
+        display: none;
+        animation: panelFade 0.4s var(--ease-out);
+      }
+      .custom-form-wrap.show {
+        display: block;
+      }
+      .form-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 1024px) {
+        .dest-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .host-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .dest-grid {
+          grid-template-columns: 1fr;
+        }
+        .host-grid {
+          grid-template-columns: 1fr;
+        }
+        .dest-tabs {
+          padding: 0 16px;
+        }
+        .custom-box {
+          padding: 36px 22px;
+        }
+        .form-2col {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader">
+      <svg
+        class="preloader-plane"
+        width="60"
+        height="60"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--gold-lt)"
+        stroke-width="1.4"
+      >
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+      </svg>
+      <div class="preloader-logo">OG <span>Kantinka</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+    <div id="scroll-progress"><div id="scroll-progress-bar"></div></div>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+    </button>
+    <div id="toast" role="alert" aria-live="polite"></div>
+    <div class="wa-float">
+      <div class="wa-tooltip">Chat on WhatsApp</div>
+      <a
+        href="https://wa.me/233XXXXXXXXX"
+        class="wa-btn"
+        aria-label="WhatsApp"
+        target="_blank"
+        rel="noopener"
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M11.95 1C5.925 1 1 5.925 1 11.95c0 2.111.55 4.086 1.515 5.804L1 23l5.404-1.476A10.913 10.913 0 0 0 11.95 22.9C17.975 22.9 23 17.975 23 11.95 23 5.925 17.975 1 11.95 1z"
+          /></svg
+      ></a>
+    </div>
+    <div id="cookieBanner" role="dialog">
+      <p class="cookie-text">
+        We use cookies to improve your experience.
+        <a href="#">Privacy Policy</a>
+      </p>
+      <div class="cookie-btns">
+        <button class="btn-cookie-accept" id="cookieAccept">Accept All</button
+        ><button class="btn-cookie-decline" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+
+    <nav class="site-nav" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo-wrap"
+          ><div class="nav-logo-mark"><span>OK</span></div>
+          <div class="nav-brand">
+            OG Kantinka<small>Travel Consult</small>
+          </div></a
+        >
+        <div class="nav-links">
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="services.html">Services</a>
+          <a href="packages.html">Packages</a
+          ><a href="destinations.html" class="active">Destinations</a>
+          <a href="contact.html">Contact</a><a href="blog.html">Blog</a>
+        </div>
+        <a href="contact.html" class="btn-nav">Book Appointment</a>
+        <button
+          class="burger"
+          id="burger"
+          onclick="toggleMenu()"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="index.html" onclick="closeMenu()">Home</a
+      ><a href="about.html" onclick="closeMenu()">About</a>
+      <a href="services.html" onclick="closeMenu()">Services</a
+      ><a href="packages.html" onclick="closeMenu()">Packages</a>
+      <a href="destinations.html" class="active" onclick="closeMenu()"
+        >Destinations</a
+      ><a href="contact.html" onclick="closeMenu()">Contact</a>
+      <a href="blog.html" onclick="closeMenu()">Blog</a>
+      <a href="contact.html" class="btn-nav" onclick="closeMenu()"
+        >Book Appointment</a
+      >
+    </nav>
+
+    <main>
+      <header class="page-hero">
+        <div class="page-hero-bg">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&auto=format&fit=crop&q=60"
+            alt=""
+            loading="eager"
+            width="1400"
+            height="800"
+          />
+        </div>
+        <div class="page-hero-body">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a><span class="sep">›</span
+            ><span class="current">Destinations</span>
+          </div>
+          <div class="page-eyebrow">Our Curated World</div>
+          <h1 class="page-hero-title">
+            Discover Horizons<br /><span>Designed for You</span>
+          </h1>
+          <p class="page-hero-sub">
+            From neon skylines to untouched beaches — curated experiences across
+            every continent, departing from Ghana.
+          </p>
+        </div>
+      </header>
+
+      <!-- STICKY TABS -->
+      <div class="dest-tabs-wrap">
+        <div class="dest-tabs" role="tablist">
+          <button
+            class="dest-tab active"
+            onclick="switchTab('all',this)"
+            role="tab"
+          >
+            🌍 Popular Destinations
+          </button>
+          <button
+            class="dest-tab"
+            onclick="switchTab('africa',this)"
+            role="tab"
+          >
+            🌍 Africa
+          </button>
+          <button
+            class="dest-tab"
+            onclick="switchTab('middleeast',this)"
+            role="tab"
+          >
+            🌏 Middle East
+          </button>
+          <button
+            class="dest-tab"
+            onclick="switchTab('europe',this)"
+            role="tab"
+          >
+            🇪🇺 Europe
+          </button>
+          <button
+            class="dest-tab"
+            onclick="switchTab('americas',this)"
+            role="tab"
+          >
+            🌎 Americas
+          </button>
+          <button class="dest-tab" onclick="switchTab('asia',this)" role="tab">
+            🌏 Asia &amp; Pacific
+          </button>
+          <button class="dest-tab" onclick="switchTab('fifa',this)" role="tab">
+            ⚽ FIFA 2026 Cities
+          </button>
+        </div>
+      </div>
+
+      <div class="section section-white">
+        <div class="container">
+          <!-- ALL DESTINATIONS -->
+          <div class="tab-panel active" id="tab-all">
+            <div class="carousel-header reveal">
+              <div>
+                <h2 class="section-heading">Popular <em>Destinations</em></h2>
+                <p class="section-sub" style="margin-top: 8px">
+                  Our most-booked packages — fully arranged from Ghana.
+                </p>
+              </div>
+              <div class="carousel-nav">
+                <button class="car-btn" onclick="scrollCar('allTrack',-1)">
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button class="car-btn" onclick="scrollCar('allTrack',1)">
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="carousel-track" id="allTrack">
+              <div class="car-item">
+                <article class="dest-card" style="border-radius: var(--r-xl)">
+                  <div class="dest-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&auto=format&fit=crop&q=75"
+                      alt="Dubai"
+                      loading="lazy"
+                      width="800"
+                      height="450"
+                    />
+                    <div class="dest-region">🇦🇪 Middle East</div>
+                    <div class="dest-ribbon">Featured</div>
+                  </div>
+                  <div class="dest-card-body">
+                    <div class="dest-name">Dubai: City of Gold — 7 Nights</div>
+                    <p class="dest-desc">
+                      Burj Khalifa, desert safari, dhow cruise, Palm Jumeirah.
+                    </p>
+                    <div class="dest-footer">
+                      <div class="dest-price">
+                        GH₵ 15,000 <small>/person</small>
+                      </div>
+                      <button
+                        class="btn-dest"
+                        onclick="location.href='contact.html'"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="car-item sm">
+                <article class="dest-card" style="border-radius: var(--r-xl)">
+                  <div class="dest-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&auto=format&fit=crop&q=75"
+                      alt="Maldives"
+                      loading="lazy"
+                      width="600"
+                      height="350"
+                    />
+                    <div class="dest-region">🇲🇻 Asia-Pacific</div>
+                  </div>
+                  <div class="dest-card-body">
+                    <div class="dest-name">Maldives Paradise — 5 Nights</div>
+                    <p class="dest-desc">
+                      Overwater bungalow, snorkelling, sunset cruise.
+                    </p>
+                    <div class="dest-footer">
+                      <div class="dest-price">
+                        GH₵ 20,000 <small>/person</small>
+                      </div>
+                      <button
+                        class="btn-dest"
+                        onclick="location.href='contact.html'"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="car-item sm">
+                <article class="dest-card" style="border-radius: var(--r-xl)">
+                  <div class="dest-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=600&auto=format&fit=crop&q=75"
+                      alt="Cape Town"
+                      loading="lazy"
+                      width="600"
+                      height="350"
+                    />
+                    <div class="dest-region">🇿🇦 Africa</div>
+                  </div>
+                  <div class="dest-card-body">
+                    <div class="dest-name">
+                      Cape Town &amp; Safari — 8 Nights
+                    </div>
+                    <p class="dest-desc">
+                      Table Mountain, Kruger safari, Cape of Good Hope.
+                    </p>
+                    <div class="dest-footer">
+                      <div class="dest-price">
+                        GH₵ 16,000 <small>/person</small>
+                      </div>
+                      <button
+                        class="btn-dest"
+                        onclick="location.href='contact.html'"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="car-item sm">
+                <article class="dest-card" style="border-radius: var(--r-xl)">
+                  <div class="dest-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&auto=format&fit=crop&q=75"
+                      alt="Paris"
+                      loading="lazy"
+                      width="600"
+                      height="350"
+                    />
+                    <div class="dest-region">🇫🇷 Europe</div>
+                  </div>
+                  <div class="dest-card-body">
+                    <div class="dest-name">Paris Getaway — 5 Nights</div>
+                    <p class="dest-desc">
+                      Eiffel Tower, Louvre, Seine cruise. Schengen visa
+                      included.
+                    </p>
+                    <div class="dest-footer">
+                      <div class="dest-price">
+                        GH₵ 12,000 <small>/person</small>
+                      </div>
+                      <button
+                        class="btn-dest"
+                        onclick="location.href='contact.html'"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="car-item sm">
+                <article class="dest-card" style="border-radius: var(--r-xl)">
+                  <div class="dest-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&auto=format&fit=crop&q=75"
+                      alt="Bali"
+                      loading="lazy"
+                      width="600"
+                      height="350"
+                    />
+                    <div class="dest-region">🇮🇩 Asia-Pacific</div>
+                  </div>
+                  <div class="dest-card-body">
+                    <div class="dest-name">Bali Serenity — 7 Nights</div>
+                    <p class="dest-desc">
+                      Temples, rice terraces, spa retreat. Best-value package.
+                    </p>
+                    <div class="dest-footer">
+                      <div class="dest-price">
+                        GH₵ 8,000 <small>/person</small>
+                      </div>
+                      <button
+                        class="btn-dest"
+                        onclick="location.href='contact.html'"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="car-item sm">
+                <article class="dest-card" style="border-radius: var(--r-xl)">
+                  <div class="dest-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&auto=format&fit=crop&q=75"
+                      alt="Zanzibar"
+                      loading="lazy"
+                      width="600"
+                      height="350"
+                    />
+                    <div class="dest-region">🇹🇿 Africa</div>
+                  </div>
+                  <div class="dest-card-body">
+                    <div class="dest-name">
+                      Zanzibar Beach Escape — 7 Nights
+                    </div>
+                    <p class="dest-desc">
+                      White sand beaches, coral reefs, Stone Town culture.
+                    </p>
+                    <div class="dest-footer">
+                      <div class="dest-price">
+                        GH₵ 13,000 <small>/person</small>
+                      </div>
+                      <button
+                        class="btn-dest"
+                        onclick="location.href='contact.html'"
+                      >
+                        Enquire
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- AFRICA -->
+          <div class="tab-panel" id="tab-africa">
+            <div class="section-header reveal">
+              <div class="section-eyebrow">African Destinations</div>
+              <h2 class="section-heading">
+                Explore the <em>Mother Continent</em>
+              </h2>
+            </div>
+            <div class="dest-grid">
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=700&auto=format&fit=crop&q=75"
+                    alt="Cape Town"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇿🇦 South Africa</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Cape Town &amp; Safari — 8 Nights</h3>
+                  <p class="dest-desc">
+                    Table Mountain, Cape of Good Hope, Kruger National Park
+                    safari. Unforgettable.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 16,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1571406252241-db0280bd38db?w=700&auto=format&fit=crop&q=75"
+                    alt="Masai Mara"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇰🇪 Kenya</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Masai Mara Safari — 6 Nights</h3>
+                  <p class="dest-desc">
+                    Great Migration, hot air balloon, Maasai village.
+                    All-inclusive lodge.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 14,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=700&auto=format&fit=crop&q=75"
+                    alt="Zanzibar"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇹🇿 Tanzania</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Zanzibar Beach Escape — 7 Nights</h3>
+                  <p class="dest-desc">
+                    White sand beaches, coral reefs, Stone Town. Indian Ocean at
+                    its finest.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 13,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=700&auto=format&fit=crop&q=75"
+                    alt="Morocco"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇲🇦 Morocco</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Morocco Imperial Cities — 7 Nights</h3>
+                  <p class="dest-desc">
+                    Marrakech, Fes, Sahara desert, Atlas Mountains. Vibrant and
+                    colourful.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 11,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1578836537282-3171d77f8632?w=700&auto=format&fit=crop&q=75"
+                    alt="Egypt pyramids"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇪🇬 Egypt</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Egypt &amp; The Nile — 8 Nights</h3>
+                  <p class="dest-desc">
+                    Pyramids of Giza, Sphinx, Nile cruise to Luxor and Aswan.
+                    Ancient wonders.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 9,500 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1518359053834-9e1d5a6da0f0?w=700&auto=format&fit=crop&q=75"
+                    alt="Rwanda gorilla"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇷🇼 Rwanda</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Rwanda Gorilla Trek — 5 Nights</h3>
+                  <p class="dest-desc">
+                    Mountain gorilla experience, Volcanoes National Park, Kigali
+                    city tour.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 18,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- MIDDLE EAST -->
+          <div class="tab-panel" id="tab-middleeast">
+            <div class="section-header reveal">
+              <div class="section-eyebrow">Middle East</div>
+              <h2 class="section-heading">
+                Luxury &amp; <em>Desert Adventure</em>
+              </h2>
+            </div>
+            <div class="dest-grid">
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&auto=format&fit=crop&q=75"
+                    alt="Dubai"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇦🇪 UAE</div>
+                  <div class="dest-ribbon">Most Popular</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Classic Dubai City — 5 Nights</h3>
+                  <p class="dest-desc">
+                    Burj Khalifa, Dubai Mall, Palm Jumeirah, Old Dubai Souk.
+                    Flights and hotel.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 12,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=700&auto=format&fit=crop&q=75"
+                    alt="Dubai desert"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🏜 UAE Desert</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Dubai Desert Safari — 7 Nights</h3>
+                  <p class="dest-desc">
+                    Dune bashing, camel riding, Bedouin camp dinner. Luxury
+                    desert experience.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 15,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1579033461380-adb7dab5b35c?w=700&auto=format&fit=crop&q=75"
+                    alt="Istanbul Turkey"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇹🇷 Turkey</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">
+                    Istanbul &amp; Cappadocia — 8 Nights
+                  </h3>
+                  <p class="dest-desc">
+                    Blue Mosque, Hagia Sophia, hot air balloon over Cappadocia,
+                    Turkish bath.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 10,500 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=700&auto=format&fit=crop&q=75"
+                    alt="Qatar Doha"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇶🇦 Qatar</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Doha City Experience — 4 Nights</h3>
+                  <p class="dest-desc">
+                    Souq Waqif, Museum of Islamic Art, The Pearl. Modern Arabia
+                    at its finest.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 9,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1591825729269-caeb344f6df2?w=700&auto=format&fit=crop&q=75"
+                    alt="Dubai Mall"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🛍 UAE Shopping</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Dubai Shopping Spree — 10 Nights</h3>
+                  <p class="dest-desc">
+                    Dubai Mall, Mall of Emirates, Ski Dubai, Gold Souk. Ultimate
+                    shopping.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 19,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=700&auto=format&fit=crop&q=75"
+                    alt="Saudi Arabia"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇸🇦 Saudi Arabia</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Saudi Arabia Discovery — 6 Nights</h3>
+                  <p class="dest-desc">
+                    Riyadh, AlUla, Edge of the World. Vision 2030 tourism at its
+                    spectacular best.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 14,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Book Now
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- EUROPE -->
+          <div class="tab-panel" id="tab-europe">
+            <div class="section-header reveal">
+              <div class="section-eyebrow">European Destinations</div>
+              <h2 class="section-heading">
+                History, Culture &amp; <em>Beauty</em>
+              </h2>
+            </div>
+            <div class="dest-grid">
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700&auto=format&fit=crop&q=75"
+                    alt="Paris"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇫🇷 France</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Paris Getaway — 5 Nights</h3>
+                  <p class="dest-desc">
+                    Eiffel Tower, Louvre Museum, Seine river cruise. Schengen
+                    visa support included.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 12,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=700&auto=format&fit=crop&q=75"
+                    alt="Santorini"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇬🇷 Greece</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Santorini Dream — 6 Nights</h3>
+                  <p class="dest-desc">
+                    White villages, caldera views, sunset boat cruise and Aegean
+                    cuisine.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 14,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=700&auto=format&fit=crop&q=75"
+                    alt="London"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇬🇧 United Kingdom</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">London Highlights — 7 Nights</h3>
+                  <p class="dest-desc">
+                    Buckingham Palace, Big Ben, Tower of London, Oxford day
+                    trip.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 24,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=700&auto=format&fit=crop&q=75"
+                    alt="Rome Italy"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇮🇹 Italy</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">
+                    Rome, Florence &amp; Venice — 9 Nights
+                  </h3>
+                  <p class="dest-desc">
+                    Colosseum, Vatican, Uffizi Gallery, gondola rides. La dolce
+                    vita.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 16,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=700&auto=format&fit=crop&q=75"
+                    alt="Amsterdam"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇳🇱 Netherlands</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Amsterdam &amp; Belgium — 6 Nights</h3>
+                  <p class="dest-desc">
+                    Amsterdam canals, Keukenhof gardens, Bruges, Brussels.
+                    Quintessential Europe.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 13,500 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=700&auto=format&fit=crop&q=75"
+                    alt="Romania"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇷🇴 Romania</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Romania Discovery — 6 Nights</h3>
+                  <p class="dest-desc">
+                    Bucharest, Transylvania, Dracula's Castle, Carpathian
+                    mountains. Europe's hidden gem.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 10,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- AMERICAS -->
+          <div class="tab-panel" id="tab-americas">
+            <div class="section-header reveal">
+              <div class="section-eyebrow">The Americas</div>
+              <h2 class="section-heading">The New World <em>Awaits</em></h2>
+            </div>
+            <div class="dest-grid">
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=700&auto=format&fit=crop&q=75"
+                    alt="New York"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇺🇸 USA</div>
+                  <div class="dest-ribbon">FIFA 2026 Host</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">New York &amp; Miami — 12 Nights</h3>
+                  <p class="dest-desc">
+                    Statue of Liberty, Times Square, Miami Beach, NASA. The
+                    American experience.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 30,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=700&auto=format&fit=crop&q=75"
+                    alt="Rio de Janeiro"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇧🇷 Brazil</div>
+                  <div class="dest-ribbon">FIFA 2026 Host</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Rio de Janeiro — 8 Nights</h3>
+                  <p class="dest-desc">
+                    Christ the Redeemer, Copacabana Beach, Carnival culture.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 22,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1518638150340-f706e86654de?w=700&auto=format&fit=crop&q=75"
+                    alt="Mexico"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇲🇽 Mexico</div>
+                  <div class="dest-ribbon">FIFA 2026 Host</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">
+                    Mexico City &amp; Cancun — 10 Nights
+                  </h3>
+                  <p class="dest-desc">
+                    Aztec ruins, Azteca Stadium, Caribbean beaches. Culture
+                    meets coastline.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 26,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1543652437-15ae836b95c4?w=700&auto=format&fit=crop&q=75"
+                    alt="Canada Toronto"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇨🇦 Canada</div>
+                  <div class="dest-ribbon">FIFA 2026 Host</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">
+                    Toronto &amp; Niagara Falls — 8 Nights
+                  </h3>
+                  <p class="dest-desc">
+                    CN Tower, Niagara Falls, Banff National Park. Canada's best
+                    landscapes.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 28,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=75"
+                    alt="Argentina Buenos Aires"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇦🇷 Argentina</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">
+                    Buenos Aires &amp; Patagonia — 10 Nights
+                  </h3>
+                  <p class="dest-desc">
+                    Tango, Iguazu Falls, Patagonian glaciers. South America's
+                    cultural capital.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 24,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&auto=format&fit=crop&q=75"
+                    alt="Caribbean"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🌴 Caribbean</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Caribbean Island Hop — 9 Nights</h3>
+                  <p class="dest-desc">
+                    Jamaica, Barbados and Trinidad. Crystal clear waters, reggae
+                    culture and rum punch.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 19,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ASIA & PACIFIC -->
+          <div class="tab-panel" id="tab-asia">
+            <div class="section-header reveal">
+              <div class="section-eyebrow">Asia &amp; Pacific</div>
+              <h2 class="section-heading">
+                Ancient &amp; <em>Modern Asia</em>
+              </h2>
+            </div>
+            <div class="dest-grid">
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700&auto=format&fit=crop&q=75"
+                    alt="Maldives"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇲🇻 Maldives</div>
+                  <div class="dest-ribbon">Best Seller</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Maldives Paradise — 5 Nights</h3>
+                  <p class="dest-desc">
+                    Overwater bungalow, snorkelling, sunset cruise. Half-board
+                    included.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 20,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700&auto=format&fit=crop&q=75"
+                    alt="Bali"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇮🇩 Bali</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Bali Serenity — 7 Nights</h3>
+                  <p class="dest-desc">
+                    Rice terraces, temple tours, spa retreat and Bali volcano
+                    sunrise.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 8,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700&auto=format&fit=crop&q=75"
+                    alt="China"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇨🇳 China</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Beijing &amp; Shanghai — 10 Nights</h3>
+                  <p class="dest-desc">
+                    Great Wall, Forbidden City, The Bund. Cultural immersion at
+                    its finest.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 20,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d1">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700&auto=format&fit=crop&q=75"
+                    alt="Japan Tokyo"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇯🇵 Japan</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">
+                    Japan: Tokyo &amp; Kyoto — 10 Nights
+                  </h3>
+                  <p class="dest-desc">
+                    Mt. Fuji, Shibuya, Fushimi Inari, bullet trains. The land of
+                    contrasts.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 25,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d2">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=700&auto=format&fit=crop&q=75"
+                    alt="Thailand Bangkok"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇹🇭 Thailand</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Thailand Island Hop — 9 Nights</h3>
+                  <p class="dest-desc">
+                    Bangkok temples, Phuket beaches, Phi Phi Islands. Southeast
+                    Asia's crown jewel.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 11,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="dest-card reveal d3">
+                <div class="dest-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=700&auto=format&fit=crop&q=75"
+                    alt="Australia Sydney"
+                    loading="lazy"
+                    width="700"
+                    height="400"
+                  />
+                  <div class="dest-region">🇦🇺 Australia</div>
+                </div>
+                <div class="dest-card-body">
+                  <h3 class="dest-name">Australia Highlights — 12 Nights</h3>
+                  <p class="dest-desc">
+                    Sydney Opera House, Great Barrier Reef, Uluru, Melbourne
+                    laneways.
+                  </p>
+                  <div class="dest-footer">
+                    <div class="dest-price">
+                      GH₵ 35,000 <small>/person</small>
+                    </div>
+                    <button
+                      class="btn-dest"
+                      onclick="location.href='contact.html'"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- FIFA 2026 HOST CITIES -->
+          <div class="tab-panel" id="tab-fifa">
+            <div class="section-header reveal">
+              <div class="section-eyebrow red">⚽ FIFA World Cup 2026</div>
+              <h2 class="section-heading">
+                Host Cities &amp; <em class="red">Stadiums</em>
+              </h2>
+              <p class="section-sub" style="margin-top: 10px">
+                The 2026 FIFA World Cup is hosted across USA, Canada and Mexico.
+                OG Kantinka's complete Ghana package covers all three of Ghana's
+                group stage venues.
+              </p>
+            </div>
+            <div class="host-grid">
+              <div class="host-card reveal d1">
+                <img
+                  src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=700&auto=format&fit=crop&q=75"
+                  alt="New York New Jersey USA"
+                  loading="lazy"
+                  width="700"
+                  height="933"
+                />
+                <div class="host-overlay"></div>
+                <div class="host-badge">🇺🇸 Match 1 — Ghana vs USA</div>
+                <div class="host-content">
+                  <div class="host-country">United States</div>
+                  <div class="host-city">New York / New Jersey</div>
+                  <div class="host-stadiums">
+                    🏟 MetLife Stadium · East Rutherford, NJ<br />📅 June 15,
+                    2026 (Projected)
+                  </div>
+                  <button
+                    class="btn-host"
+                    onclick="location.href='packages.html#fifa'"
+                  >
+                    View Ghana Package
+                  </button>
+                </div>
+              </div>
+              <div class="host-card reveal d2">
+                <img
+                  src="https://images.unsplash.com/photo-1518638150340-f706e86654de?w=700&auto=format&fit=crop&q=75"
+                  alt="Mexico City"
+                  loading="lazy"
+                  width="700"
+                  height="933"
+                />
+                <div class="host-overlay"></div>
+                <div class="host-badge">🇲🇽 Match 2 — Ghana vs Brazil</div>
+                <div class="host-content">
+                  <div class="host-country">Mexico</div>
+                  <div class="host-city">Mexico City</div>
+                  <div class="host-stadiums">
+                    🏟 Estadio Azteca · Mexico City<br />📅 June 22, 2026
+                    (Projected)
+                  </div>
+                  <button
+                    class="btn-host"
+                    onclick="location.href='packages.html#fifa'"
+                  >
+                    View Ghana Package
+                  </button>
+                </div>
+              </div>
+              <div class="host-card reveal d3">
+                <img
+                  src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=700&auto=format&fit=crop&q=75"
+                  alt="Los Angeles California"
+                  loading="lazy"
+                  width="700"
+                  height="933"
+                />
+                <div class="host-overlay"></div>
+                <div class="host-badge">🇺🇸 Match 3 — Ghana vs Argentina</div>
+                <div class="host-content">
+                  <div class="host-country">United States</div>
+                  <div class="host-city">Los Angeles</div>
+                  <div class="host-stadiums">
+                    🏟 SoFi Stadium · Inglewood, CA<br />📅 June 27, 2026
+                    (Projected)
+                  </div>
+                  <button
+                    class="btn-host"
+                    onclick="location.href='packages.html#fifa'"
+                  >
+                    View Ghana Package
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                background: linear-gradient(
+                  135deg,
+                  var(--green-dark),
+                  var(--green-mid)
+                );
+                border-radius: var(--r-xl);
+                padding: 40px;
+                text-align: center;
+                margin-top: 40px;
+              "
+              class="reveal"
+            >
+              <h3
+                style="
+                  font-family: var(--ff-head);
+                  font-size: 1.6rem;
+                  font-weight: 900;
+                  color: white;
+                  margin-bottom: 12px;
+                "
+              >
+                All 3 Matches — One Complete Package
+              </h3>
+              <p
+                style="
+                  color: rgba(255, 255, 255, 0.68);
+                  font-size: 15px;
+                  max-width: 560px;
+                  margin: 0 auto 24px;
+                  line-height: 1.75;
+                "
+              >
+                Ghana's full FIFA 2026 group stage journey. Return flights,
+                hotels in all three host cities, official match tickets and
+                transfers — from GH₵ 30,000 per person.
+              </p>
+              <div
+                style="
+                  display: flex;
+                  justify-content: center;
+                  gap: 14px;
+                  flex-wrap: wrap;
+                "
+              >
+                <a
+                  href="packages.html#fifa"
+                  class="btn btn-outline-white btn-lg"
+                  style="
+                    background: var(--gold);
+                    color: var(--ink);
+                    border-color: var(--gold);
+                  "
+                  >See Full Package Details</a
+                >
+                <a href="contact.html" class="btn btn-outline-white btn-lg"
+                  >Register Interest</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOM DESTINATION REQUEST -->
+          <div class="custom-box reveal">
+            <div style="font-size: 2.5rem; margin-bottom: 16px">🗺️</div>
+            <h3
+              style="
+                font-family: var(--ff-head);
+                font-size: 1.6rem;
+                font-weight: 900;
+                color: var(--ink);
+                margin-bottom: 10px;
+              "
+            >
+              Don't See Your Destination?
+            </h3>
+            <p
+              style="
+                color: var(--gray-500);
+                font-size: 15.5px;
+                max-width: 540px;
+                margin: 0 auto 26px;
+                line-height: 1.75;
+              "
+            >
+              We arrange travel to virtually any country worldwide. Tell us
+              where you want to go and we'll build a custom package around your
+              needs and budget — within 24 hours.
+            </p>
+            <button
+              onclick="toggleCustomForm()"
+              class="btn btn-green btn-lg"
+              id="customFormToggle"
+            >
+              Request a Custom Destination
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+            </button>
+            <div class="custom-form-wrap" id="customFormWrap">
+              <h4
+                style="
+                  font-family: var(--ff-head);
+                  font-size: 1.1rem;
+                  font-weight: 800;
+                  color: var(--ink);
+                  margin-bottom: 20px;
+                "
+              >
+                Tell Us Where You'd Like to Go
+              </h4>
+              <form id="customDestForm" novalidate>
+                <div class="form-2col">
+                  <div class="form-group">
+                    <label class="form-label req">Full Name</label
+                    ><input
+                      class="form-input"
+                      id="cd-name"
+                      type="text"
+                      placeholder="Your full name"
+                      required
+                    /><span class="form-error" id="err-cd-name">Required.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label req">Phone / WhatsApp</label
+                    ><input
+                      class="form-input"
+                      id="cd-phone"
+                      type="tel"
+                      placeholder="+233 XX XXX XXXX"
+                      required
+                    /><span class="form-error" id="err-cd-phone"
+                      >Required.</span
+                    >
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label req">Email Address</label
+                  ><input
+                    class="form-input"
+                    id="cd-email"
+                    type="email"
+                    placeholder="your@email.com"
+                    required
+                  /><span class="form-error" id="err-cd-email"
+                    >Valid email required.</span
+                  >
+                </div>
+                <div class="form-2col">
+                  <div class="form-group">
+                    <label class="form-label req">Destination(s)</label
+                    ><input
+                      class="form-input"
+                      id="cd-dest"
+                      type="text"
+                      placeholder="e.g. Japan, South Korea, Turkey…"
+                      required
+                    /><span class="form-error" id="err-cd-dest">Required.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Travel Date</label
+                    ><input
+                      class="form-input"
+                      id="cd-date"
+                      type="text"
+                      placeholder="e.g. December 2025, flexible…"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Additional Details</label
+                  ><textarea
+                    class="form-input"
+                    id="cd-notes"
+                    style="min-height: 80px"
+                    placeholder="Number of travellers, budget range, special requirements…"
+                  ></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                  <button
+                    type="submit"
+                    class="btn btn-green btn-md"
+                    id="customDestSubmitBtn"
+                    style="flex: 1"
+                  >
+                    Send Request
+                    <svg viewBox="0 0 24 24">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleCustomForm()"
+                    class="btn btn-ghost btn-md"
+                    style="flex: 1"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SUCCESS OVERLAY -->
+    <div
+      class="success-overlay"
+      id="customSuccess"
+      onclick="if(event.target===this){this.classList.remove('open')}"
+    >
+      <div class="success-modal">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+        </div>
+        <h2>Request Sent!</h2>
+        <p>
+          Thank you! We'll reach out within 24 hours with destination options
+          and pricing tailored to you.
+        </p>
+        <button
+          class="btn-close-success"
+          onclick="document.getElementById('customSuccess').classList.remove('open')"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-wrap">
+              <div class="footer-logo-mark">OK</div>
+              <div>
+                <div class="footer-brand-name">OG Kantinka Travel Consult</div>
+                <div class="footer-brand-sub">Your Journey, Our Expertise</div>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Ghana's trusted travel experts. Two branches in the Ashanti
+              Region. IATA accredited since 2018.
+            </p>
+            <div class="footer-socials">
+              <a class="footer-social-btn" href="#" aria-label="Facebook"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg></a
+              ><a class="footer-social-btn" href="#" aria-label="Instagram"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a
+              ><a class="footer-social-btn" href="#" aria-label="WhatsApp"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-heading">Quick Links</div>
+            <nav class="footer-links">
+              <a href="index.html">Home</a><a href="about.html">About Us</a
+              ><a href="services.html">Services</a
+              ><a href="packages.html">Packages</a
+              ><a href="destinations.html">Destinations</a
+              ><a href="contact.html">Book Appointment</a
+              ><a href="blog.html">Blog</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Destinations</div>
+            <nav class="footer-links">
+              <a
+                href="#"
+                onclick="switchTab('africa',document.querySelector('[onclick*=africa]'));return false"
+                >African Safaris</a
+              ><a
+                href="#"
+                onclick="switchTab('middleeast',document.querySelector('[onclick*=middleeast]'));return false"
+                >Dubai &amp; Middle East</a
+              ><a
+                href="#"
+                onclick="switchTab('europe',document.querySelector('[onclick*=europe]'));return false"
+                >European Tours</a
+              ><a
+                href="#"
+                onclick="switchTab('americas',document.querySelector('[onclick*=americas]'));return false"
+                >Americas</a
+              ><a
+                href="#"
+                onclick="switchTab('asia',document.querySelector('[onclick*=asia]'));return false"
+                >Asia &amp; Pacific</a
+              ><a
+                href="#"
+                onclick="switchTab('fifa',document.querySelector('[onclick*=fifa]'));return false"
+                >FIFA 2026 Cities</a
+              >
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Contact</div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong
+                  style="
+                    color: rgba(255, 255, 255, 0.72);
+                    font-size: 13px;
+                    display: block;
+                  "
+                  >Tafo, Kumasi</strong
+                ><span style="font-size: 12px"
+                  >Mon–Fri 8am–6pm · Sat 8am–2pm</span
+                >
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.35 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                /></svg
+              >+233 XX XXX XXXX
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2025 OG Kantinka Travel Consult. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      const EMAILJS_SERVICE_ID = "service_j1e4zrr";
+      const EMAILJS_CUSTOM_TEMPLATE_ID = "template_lqoc6pk";
+      const VENDOR_EMAIL = "aduseikofi499@gmail.com";
+      const EMAILJS_SEND_GAP_MS = 1200;
+      const ASYNC_TIMEOUT_MS = 15000;
+
+      /*TAB SWITCHING*/
+      function switchTab(id, btn) {
+        document.querySelectorAll(".dest-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("tab-" + id).classList.add("active");
+      }
+
+      /*CAROUSEL SCROLL*/
+      function scrollCar(id, dir) {
+        const t = document.getElementById(id);
+        if (t) t.scrollBy({ left: dir * 420, behavior: "smooth" });
+      }
+
+      /*CUSTOM FORM TOGGLE*/
+      function toggleCustomForm() {
+        const wrap = document.getElementById("customFormWrap");
+        const btn = document.getElementById("customFormToggle");
+        const show = wrap.classList.toggle("show");
+        btn.textContent = show
+          ? "Cancel Request"
+          : "Request a Custom Destination";
+        if (show) wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function delay(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function withTimeout(promise, label, timeoutMs = ASYNC_TIMEOUT_MS) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) =>
+            setTimeout(
+              () =>
+                reject(new Error(`${label} timed out after ${timeoutMs}ms`)),
+              timeoutMs
+            )
+          ),
+        ]);
+      }
+
+      function normalizeEmail(value) {
+        return value.trim().toLowerCase();
+      }
+
+      function validateField(field, errId, condition) {
+        const errEl = document.getElementById(errId);
+        if (!condition) {
+          field.classList.add("error");
+          errEl.classList.add("visible");
+          return false;
+        }
+        field.classList.remove("error");
+        errEl.classList.remove("visible");
+        return true;
+      }
+
+      function isRecipientAddressError(result) {
+        return (
+          !result?.ok &&
+          result?.error?.status === 422 &&
+          typeof result?.error?.text === "string" &&
+          result.error.text
+            .toLowerCase()
+            .includes("recipients address is corrupted")
+        );
+      }
+
+      async function sendEmailBatch(batch) {
+        const results = [];
+        for (let i = 0; i < batch.length; i++) {
+          const email = batch[i];
+          console.log(
+            `EmailJS ${email.label} recipient:`,
+            email.params?.to_email
+          );
+          try {
+            await withTimeout(
+              emailjs.send(email.serviceId, email.templateId, email.params),
+              `EmailJS ${email.label}`
+            );
+            results.push({ label: email.label, ok: true });
+          } catch (error) {
+            console.error(`EmailJS ${email.label} failed:`, {
+              status: error?.status,
+              text: error?.text,
+              error,
+            });
+            results.push({ label: email.label, ok: false, error });
+          }
+
+          if (i < batch.length - 1) {
+            await delay(EMAILJS_SEND_GAP_MS);
+          }
+        }
+        return results;
+      }
+
+      /*CUSTOM FORM SUBMIT*/
+      document
+        .getElementById("customDestForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById("cd-name");
+          const phoneInput = document.getElementById("cd-phone");
+          const emailInput = document.getElementById("cd-email");
+          const destInput = document.getElementById("cd-dest");
+          const dateInput = document.getElementById("cd-date");
+          const notesInput = document.getElementById("cd-notes");
+          const submitBtn = document.getElementById("customDestSubmitBtn");
+
+          const isValid = [
+            validateField(
+              nameInput,
+              "err-cd-name",
+              nameInput.value.trim().length >= 2
+            ),
+            validateField(
+              phoneInput,
+              "err-cd-phone",
+              phoneInput.value.replace(/\D/g, "").length >= 7
+            ),
+            validateField(
+              emailInput,
+              "err-cd-email",
+              /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)
+            ),
+            validateField(
+              destInput,
+              "err-cd-dest",
+              destInput.value.trim().length >= 2
+            ),
+          ].every(Boolean);
+
+          if (!isValid) return;
+
+          submitBtn.disabled = true;
+          submitBtn.innerHTML =
+            '<div class="spinner"></div> Sending Request...';
+
+          const payload = {
+            name: nameInput.value.trim(),
+            phone: phoneInput.value.trim(),
+            email: normalizeEmail(emailInput.value),
+            destination: destInput.value.trim(),
+            travelDate: dateInput.value.trim() || "Flexible / not specified",
+            notes: notesInput.value.trim() || "No additional details provided.",
+          };
+
+          try {
+            const emailResults = await sendEmailBatch([
+              {
+                label: "custom destination vendor notification",
+                serviceId: EMAILJS_SERVICE_ID,
+                templateId: EMAILJS_CUSTOM_TEMPLATE_ID,
+                params: {
+                  to_name: "OG Kantinka Travel Consult",
+                  to_email: VENDOR_EMAIL,
+                  from_name: payload.name,
+                  reply_to: payload.email,
+                  service: `Custom Destination Request: ${payload.destination}`,
+                  message: `Name: ${payload.name}\nPhone: ${payload.phone}\nEmail: ${payload.email}\nDestination(s): ${payload.destination}\nTravel Date: ${payload.travelDate}\n\nAdditional Details:\n${payload.notes}`,
+                  subject: `New custom destination request - ${payload.destination}`,
+                },
+              },
+              {
+                label: "custom destination customer confirmation",
+                serviceId: EMAILJS_SERVICE_ID,
+                templateId: EMAILJS_CUSTOM_TEMPLATE_ID,
+                params: {
+                  to_name: payload.name,
+                  to_email: payload.email,
+                  from_name: "OG Kantinka Travel Consult",
+                  reply_to: VENDOR_EMAIL,
+                  service: `Custom Destination Request: ${payload.destination}`,
+                  message: `Destination(s): ${payload.destination}\nTravel Date: ${payload.travelDate}\nAdditional Details: ${payload.notes}`,
+                  subject: `We received your custom destination request - ${payload.destination}`,
+                },
+              },
+            ]);
+
+            const vendorEmailSent = emailResults.some(
+              (result) =>
+                result.label === "custom destination vendor notification" &&
+                result.ok
+            );
+            const customerEmailSent = emailResults.some(
+              (result) =>
+                result.label === "custom destination customer confirmation" &&
+                result.ok
+            );
+            const customerEmailRejected = emailResults.some(
+              (result) =>
+                result.label === "custom destination customer confirmation" &&
+                isRecipientAddressError(result)
+            );
+
+            if (!vendorEmailSent) {
+              throw new Error("Vendor notification email failed.");
+            }
+
+            if (!customerEmailSent) {
+              showToast(
+                customerEmailRejected
+                  ? `Request received, but EmailJS rejected the customer email address: ${payload.email}`
+                  : "Request received, but the confirmation email could not be sent.",
+                "error",
+                5000
+              );
+            }
+
+            document.getElementById("customSuccess").classList.add("open");
+            document.body.style.overflow = "hidden";
+            this.reset();
+            document.getElementById("customFormWrap").classList.remove("show");
+            document.getElementById("customFormToggle").textContent =
+              "Request a Custom Destination";
+          } catch (error) {
+            console.error("Custom destination request failed:", error);
+            showToast(
+              "Failed to send your request. Please try again later.",
+              "error"
+            );
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML =
+              'Send Request <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>';
+          }
+        });
+    </script>
+  </body>
+</html>

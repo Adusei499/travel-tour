@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      OG Kantinka Travel Consult | Ghana's Trusted Travel Agency – Kumasi
+    </title>
+    <meta
+      name="description"
+      content="OG Kantinka Travel Consult – Kumasi's leading travel agency. Visa assistance, flight bookings, hotel reservations, tour packages, work abroad, study abroad, money exchange and travel insurance. Book today."
+    />
+    <meta
+      name="keywords"
+      content="travel agency Ghana, Kumasi travel agent, visa assistance Ghana, work abroad Ghana, study abroad Ghana, money exchange Kumasi, flight booking Ghana, OG Kantinka"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.ogkantinkatravel.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.ogkantinkatravel.com/" />
+    <meta
+      property="og:title"
+      content="OG Kantinka Travel Consult | Ghana's Trusted Travel Agency"
+    />
+    <meta
+      property="og:description"
+      content="Visa assistance, flight bookings, tour packages, work &amp; study abroad, money exchange. Based in Kumasi, Ghana."
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1200&auto=format&fit=crop&q=80"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b3c'/><text y='.9em' font-size='58' font-family='Georgia,serif' font-weight='900' fill='white' x='10' font-style='italic'>OK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      /*HERO*/
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        animation: heroZoom 24s ease-in-out infinite alternate;
+      }
+      @keyframes heroZoom {
+        from {
+          transform: scale(1.06);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 31, 19, 0.3) 0%,
+          rgba(18, 77, 43, 0.65) 45%,
+          rgba(10, 20, 13, 0.9) 100%
+        );
+      }
+      .hero-pattern {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.06;
+        background-image: repeating-linear-gradient(
+          45deg,
+          white 0px,
+          white 1px,
+          transparent 1px,
+          transparent 12px
+        );
+      }
+      .hero-particles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(212, 168, 67, 0.45);
+        border-radius: 50%;
+        animation: float linear infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        85% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-8vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .hero-body {
+        position: relative;
+        z-index: 1;
+        max-width: 920px;
+        padding: 0 28px;
+        padding-top: calc(var(--nav-h) + 48px);
+        padding-bottom: 120px;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        color: white;
+        padding: 8px 22px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+        animation: fadeUp 0.9s var(--ease-out) 0.1s both;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold-lt);
+        animation: blink 2s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+
+      .hero-title {
+        font-family: var(--ff-head);
+        font-weight: 900;
+        font-size: clamp(2.8rem, 8vw, 6.5rem);
+        color: white;
+        line-height: 0.95;
+        letter-spacing: -2.5px;
+        margin-bottom: 26px;
+        animation: fadeUp 0.9s var(--ease-out) 0.25s both;
+      }
+      .hero-title span {
+        display: block;
+        color: var(--gold-lt);
+        font-style: italic;
+      }
+      .hero-title em {
+        color: var(--crimson-lt);
+        font-style: normal;
+      }
+
+      .hero-sub {
+        font-size: clamp(0.95rem, 2vw, 1.2rem);
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.8;
+        max-width: 600px;
+        margin: 0 auto 40px;
+        font-weight: 400;
+        animation: fadeUp 0.9s var(--ease-out) 0.4s both;
+      }
+      .hero-btns {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        animation: fadeUp 0.9s var(--ease-out) 0.55s both;
+      }
+
+      .urgency-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(192, 57, 43, 0.18);
+        border: 1px solid rgba(192, 57, 43, 0.38);
+        color: #ffbfba;
+        padding: 6px 16px;
+        border-radius: var(--r-full);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        animation: fadeUp 0.9s var(--ease-out) 0s both;
+      }
+      .urgency-badge::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        background: var(--crimson-lt);
+        border-radius: 50%;
+        animation: blink 1.1s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+
+      /*HERO STATS BAR*/
+      .hero-stats {
+        margin-top: 0px;
+        position: relative;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        padding: 20px 32px 28px;
+        background: linear-gradient(135deg, rgb(18, 77, 43));
+        animation: fadeUp 0.9s var(--ease-out) 0.7s both;
+      }
+      .hero-stats-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      .hero-stat {
+        text-align: center;
+      }
+      .hero-stat-num {
+        font-family: var(--ff-head);
+        font-size: 1.9rem;
+        font-weight: 900;
+        color: white;
+        line-height: 1;
+      }
+      .hero-stat-lbl {
+        font-size: 10.5px;
+        color: rgba(255, 255, 255, 0.52);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-top: 4px;
+        font-family: var(--ff-body);
+      }
+      .hero-stat-div {
+        width: 1px;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      /*SERVICES QUICK GRID*/
+      .svc-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 56px;
+      }
+      .svc-card {
+        position: relative;
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        aspect-ratio: 3/4;
+        box-shadow: var(--shadow-md);
+        cursor: pointer;
+        transition: transform 0.4s var(--ease);
+      }
+      .svc-card:hover {
+        transform: translateY(-8px) scale(1.01);
+      }
+      .svc-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease-out);
+      }
+      .svc-card:hover img {
+        transform: scale(1.12);
+      }
+      .svc-grad {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 20, 13, 0.96) 0%,
+          rgba(15, 31, 19, 0.2) 55%,
+          transparent 100%
+        );
+      }
+      .svc-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        padding: 22px;
+        width: 100%;
+      }
+      .svc-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-sm);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        transition: background 0.28s, transform 0.25s var(--ease);
+      }
+      .svc-icon svg {
+        width: 18px;
+        height: 18px;
+        stroke: white;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .svc-card:hover .svc-icon {
+        background: rgba(26, 107, 60, 0.5);
+        border-color: var(--green-lt);
+        transform: rotate(-8deg) scale(1.1);
+      }
+      .svc-name {
+        font-family: var(--ff-head);
+        font-size: 1rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 6px;
+      }
+      .svc-desc {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.6;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s var(--ease-out), opacity 0.4s;
+      }
+      .svc-card:hover .svc-desc {
+        max-height: 60px;
+        opacity: 1;
+      }
+      .svc-arrow {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: rotate(-45deg) scale(0.8);
+        transition: opacity 0.28s, transform 0.28s var(--ease);
+      }
+      .svc-arrow svg {
+        width: 12px;
+        height: 12px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+      }
+      .svc-card:hover .svc-arrow {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+
+      /*WHY GRID*/
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      .why-card {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 28px;
+        border: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        text-align: center;
+        transition: box-shadow 0.28s, transform 0.28s;
+        position: relative;
+        overflow: hidden;
+      }
+      .why-card::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--green), var(--crimson));
+        transform: scaleX(0);
+        transition: transform 0.3s var(--ease-out);
+      }
+      .why-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+      }
+      .why-card:hover::before {
+        transform: scaleX(1);
+      }
+      .why-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--green-wash);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 18px;
+        transition: background 0.2s, transform 0.25s var(--ease);
+      }
+      .why-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--green);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .why-card:hover .why-icon {
+        background: var(--green);
+        transform: scale(1.12) rotate(5deg);
+      }
+      .why-card:hover .why-icon svg {
+        stroke: white;
+      }
+      .why-title {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .why-text {
+        font-size: 13.5px;
+        color: var(--gray-500);
+        line-height: 1.65;
+      }
+
+      /*EXCHANGE STRIP*/
+      .exchange-strip {
+        background: linear-gradient(
+          135deg,
+          var(--green-dark) 0%,
+          var(--green) 60%,
+          rgba(26, 107, 60, 0.85) 100%
+        );
+        border-radius: var(--r-xl);
+        padding: 40px 44px;
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-green);
+      }
+      .exchange-strip::before {
+        content: "";
+        position: absolute;
+        right: -50px;
+        top: -50px;
+        width: 220px;
+        height: 220px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+      }
+      .exchange-strip::after {
+        content: "";
+        position: absolute;
+        left: -30px;
+        bottom: -40px;
+        width: 150px;
+        height: 150px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 50%;
+      }
+      .exchange-icon {
+        width: 64px;
+        height: 64px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: var(--r-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+      .exchange-icon svg {
+        width: 30px;
+        height: 30px;
+        stroke: var(--gold-lt);
+        fill: none;
+        stroke-width: 1.6;
+      }
+      .exchange-body {
+        flex: 1;
+        min-width: 240px;
+        position: relative;
+        z-index: 1;
+      }
+      .exchange-title {
+        font-family: var(--ff-head);
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 7px;
+      }
+      .exchange-desc {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.65;
+      }
+      .exchange-currencies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .cur-pill {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 5px 14px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 12px;
+        font-weight: 600;
+        transition: background 0.18s;
+        cursor: default;
+      }
+      .cur-pill:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      /*FIFA SECTION*/
+      .fifa-split {
+        display: flex;
+        align-items: center;
+        gap: 64px;
+      }
+      .fifa-visual {
+        width: 46%;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .fifa-img-wrap {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        position: relative;
+        box-shadow: var(--shadow-xl);
+      }
+      .fifa-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s var(--ease-out);
+      }
+      .fifa-split:hover .fifa-img-wrap img {
+        transform: scale(1.05);
+      }
+      .fifa-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 31, 19, 0.88) 0%,
+          transparent 55%
+        );
+      }
+      .fifa-img-bottom {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        color: white;
+      }
+      .fifa-loc-line {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        opacity: 0.85;
+        font-family: var(--ff-body);
+      }
+      .fifa-loc-line svg {
+        width: 13px;
+        height: 13px;
+        stroke: var(--gold-lt);
+        fill: none;
+        stroke-width: 2;
+      }
+      .fifa-label {
+        font-family: var(--ff-head);
+        font-size: clamp(2.2rem, 4vw, 3.8rem);
+        font-weight: 900;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        font-style: italic;
+        line-height: 1;
+      }
+      .fifa-badge {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        z-index: 2;
+        background: linear-gradient(
+          135deg,
+          var(--crimson-dark),
+          var(--crimson)
+        );
+        color: white;
+        padding: 20px;
+        border-radius: var(--r-xl);
+        box-shadow: var(--shadow-red);
+        text-align: center;
+      }
+      .fifa-badge .from {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.7;
+        margin-bottom: 4px;
+        font-family: var(--ff-body);
+      }
+      .fifa-badge .price {
+        font-family: var(--ff-head);
+        font-size: 2.4rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .fifa-badge .cur {
+        font-size: 11px;
+        opacity: 0.6;
+        margin-top: 2px;
+        font-family: var(--ff-body);
+      }
+      .fifa-copy {
+        flex: 1;
+      }
+      .fifa-includes {
+        background: var(--green-pale);
+        border-radius: var(--r-lg);
+        padding: 18px 22px;
+        margin: 16px 0 28px;
+        border: 1.5px solid var(--green-wash);
+      }
+      .fifa-includes-title {
+        font-family: var(--ff-body);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 12px;
+      }
+      .fifa-includes-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13.5px;
+        color: var(--gray-600);
+        margin-bottom: 8px;
+      }
+      .fifa-includes-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 800;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      .fifa-includes-item:last-child {
+        margin-bottom: 0;
+      }
+
+      /*CTA SECTION*/
+      .cta-card {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        position: relative;
+        padding: 80px 48px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--green-dark) 0%,
+          var(--green-mid) 50%,
+          var(--crimson-dark) 100%
+        );
+      }
+      .cta-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1400&auto=format&fit=crop&q=40")
+          center/cover;
+        opacity: 0.08;
+      }
+      .cta-body {
+        position: relative;
+        z-index: 1;
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      .cta-heading {
+        font-family: var(--ff-head);
+        font-size: clamp(1.9rem, 4vw, 3.2rem);
+        font-weight: 900;
+        color: white;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+      }
+      .cta-sub {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 36px;
+      }
+      .cta-btns {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      /*MEDIA*/
+      @media (max-width: 1024px) {
+        .svc-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .why-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .fifa-split {
+          flex-direction: column;
+          gap: 40px;
+        }
+        .fifa-visual {
+          width: 100%;
+          max-width: 520px;
+        }
+      }
+      @media (max-width: 600px) {
+        .svc-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .svc-card {
+          aspect-ratio: 1/1;
+        }
+        .svc-desc {
+          max-height: 40px !important;
+          opacity: 1 !important;
+        }
+        .hero {
+          min-height: 100svh;
+        }
+        .hero-body {
+          padding-top: calc(var(--nav-h) + 24px);
+          padding-bottom: 80px;
+        }
+        .urgency-badge {
+          margin-bottom: 16px;
+          font-size: 12.5px;
+          padding: 5px 14px;
+        }
+        .hero-eyebrow {
+          margin-bottom: 20px;
+          font-size: 10.5px;
+          padding: 6px 18px;
+        }
+        .hero-stats {
+          display: block !important;
+          position: relative;
+          bottom: auto;
+          left: auto;
+          right: auto;
+          padding: 24px 20px 28px;
+          background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+            linear-gradient(135deg, #0f3d24, #1a6b3c);
+        }
+
+        .hero-title {
+          margin-bottom: 20px;
+          margin-top: 70px;
+          font-size: clamp(3.5rem, 11vw, 7rem);
+        }
+        .hero-sub {
+          font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+          line-height: 1.65;
+          margin-bottom: 40px;
+        }
+        .hero-btns {
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+        }
+        .hero-btns.btn {
+          width: 100%;
+          max-width: 320px;
+        }
+
+        .hero-stat-div {
+          display: none;
+        }
+        .cta-card {
+          padding: 52px 22px;
+        }
+        .exchange-strip {
+          padding: 28px 22px;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .exchange-strip a {
+          width: 100%;
+          text-align: center;
+        }
+        .why-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 400px) {
+        .svc-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-btns {
+          flex-direction: column;
+          align-items: center;
+        }
+        .hero-btns .btn {
+          width: 100%;
+          max-width: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+      <svg
+        class="preloader-plane"
+        width="60"
+        height="60"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--gold-lt)"
+        stroke-width="1.4"
+      >
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+      </svg>
+      <div class="preloader-logo">OG <span>Kantinka</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+
+    <div id="scroll-progress"><div id="scroll-progress-bar"></div></div>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+    </button>
+    <div id="toast" role="alert" aria-live="polite"></div>
+
+    <!-- WHATSAPP FLOAT -->
+    <div class="wa-float">
+      <div class="wa-tooltip">Chat on WhatsApp</div>
+      <a
+        href="https://wa.me/233XXXXXXXXX?text=Hello%20OG%20Kantinka%2C%20I%20need%20help%20with..."
+        class="wa-btn"
+        aria-label="Chat on WhatsApp"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M11.95 1C5.925 1 1 5.925 1 11.95c0 2.111.55 4.086 1.515 5.804L1 23l5.404-1.476A10.913 10.913 0 0 0 11.95 22.9C17.975 22.9 23 17.975 23 11.95 23 5.925 17.975 1 11.95 1z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- COOKIE BANNER -->
+    <div id="cookieBanner" role="dialog" aria-label="Cookie consent">
+      <p class="cookie-text">
+        We use cookies to improve your experience and analyse site traffic. By
+        clicking "Accept" you agree to our <a href="#">Privacy Policy</a>.
+      </p>
+      <div class="cookie-btns">
+        <button class="btn-cookie-accept" id="cookieAccept">Accept All</button>
+        <button class="btn-cookie-decline" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav
+      class="site-nav"
+      id="nav"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <div class="nav-inner">
+        <a
+          href="index.html"
+          class="nav-logo-wrap"
+          aria-label="OG Kantinka — Home"
+        >
+          <div class="nav-logo-mark" aria-hidden="true"><span>OK</span></div>
+          <div class="nav-brand">OG Kantinka<small>Travel Consult</small></div>
+        </a>
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="packages.html">Packages</a>
+          <a href="destinations.html">Destinations</a>
+          <a href="contact.html">Contact</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <a href="contact.html" class="btn-nav">Book Appointment</a>
+        <button
+          class="burger"
+          id="burger"
+          onclick="toggleMenu()"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html" class="active" onclick="closeMenu()">Home</a>
+      <a href="about.html" onclick="closeMenu()">About</a>
+      <a href="services.html" onclick="closeMenu()">Services</a>
+      <a href="packages.html" onclick="closeMenu()">Packages</a>
+      <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+      <a href="contact.html" onclick="closeMenu()">Contact</a>
+      <a href="blog.html" onclick="closeMenu()">Blog</a>
+      <a href="contact.html" class="btn-nav" onclick="closeMenu()"
+        >Book Appointment</a
+      >
+    </nav>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section
+        class="hero hero-transparent"
+        aria-label="OG Kantinka — Ghana's Trusted Travel Agency"
+        style="padding-top: 0"
+      >
+        <div class="hero-bg" aria-hidden="true">
+          <img
+            src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=1920&auto=format&fit=crop&q=80"
+            alt="Airplane wing at golden sunset"
+            fetchpriority="high"
+            width="1920"
+            height="1080"
+          />
+          <div class="hero-overlay"></div>
+          <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-particles" aria-hidden="true" id="particles"></div>
+
+        <div class="hero-body">
+          <div class="urgency-badge">
+            ⚡ FIFA 2026 Packages — Limited spots remaining
+          </div>
+          <div class="hero-eyebrow">
+            Ghana's Trusted Travel Experts Since 2014
+          </div>
+          <h1 class="hero-title">
+            Your World,<span>Our <em>Expertise.</em></span>
+          </h1>
+          <p class="hero-sub">
+            Visa assistance, flight bookings, hotel reservations, tour packages,
+            work &amp; study abroad, money exchange and travel insurance — all
+            under one roof in Kumasi, Ghana.
+          </p>
+          <div class="hero-btns">
+            <a href="contact.html" class="btn btn-green btn-xl">
+              Book Free Consultation
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+            </a>
+            <a href="services.html" class="btn btn-outline-white btn-xl"
+              >Explore Services</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!--HERO STATS-->
+      <div class="hero-stats" aria-label="Our achievements">
+        <div class="hero-stats-inner">
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="5000" data-suffix="+">
+              5000+
+            </div>
+            <div class="hero-stat-lbl">Clients Served</div>
+          </div>
+          <div class="hero-stat-div" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="98" data-suffix="%">
+              98%
+            </div>
+            <div class="hero-stat-lbl">Visa Success Rate</div>
+          </div>
+          <div class="hero-stat-div" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="60" data-suffix="+">
+              60+
+            </div>
+            <div class="hero-stat-lbl">Destinations</div>
+          </div>
+          <div class="hero-stat-div" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="10" data-suffix="yrs">
+              10yrs
+            </div>
+            <div class="hero-stat-lbl">Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST STRIP -->
+      <div class="trust-strip" role="complementary">
+        <div class="trust-strip-inner">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>Licensed Agency</strong
+              ><span>Ghana Tourism Authority</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>98% Visa Success</strong><span>Proven track record</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>Fast Processing</strong><span>Visas in 3–10 days</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>IATA Accredited</strong
+              ><span>International standard</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="trust-text">
+              <strong>Competitive Rates</strong><span>No hidden charges</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES OVERVIEW -->
+      <section class="section section-white" aria-labelledby="svc-heading">
+        <div class="container">
+          <div
+            class="section-header reveal"
+            style="
+              display: flex;
+              align-items: flex-end;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 20px;
+              margin-bottom: 0;
+            "
+          >
+            <div>
+              <div class="section-eyebrow">Our Services</div>
+              <h2 class="section-heading" id="svc-heading">
+                Everything You Need<br />to <em>Travel the World</em>
+              </h2>
+            </div>
+            <a
+              href="services.html"
+              class="btn btn-ghost btn-md"
+              style="flex-shrink: 0"
+              >View All Services
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" /></svg
+            ></a>
+          </div>
+          <div class="svc-grid">
+            <!-- Visa -->
+            <article
+              class="svc-card reveal d1"
+              onclick="location.href='services.html#visa'"
+              role="button"
+              tabindex="0"
+              aria-label="Visa Assistance"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&auto=format&fit=crop&q=75"
+                alt="Airplane in sky"
+                loading="lazy"
+                width="600"
+                height="800"
+              />
+              <div class="svc-grad"></div>
+              <div class="svc-arrow">
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+              <div class="svc-content">
+                <div class="svc-icon">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                  </svg>
+                </div>
+                <h3 class="svc-name">Visa Assistance</h3>
+                <p class="svc-desc">US · UK · Canada · Schengen</p>
+              </div>
+            </article>
+            <!-- Flights -->
+            <article
+              class="svc-card reveal d2"
+              onclick="location.href='services.html#flights'"
+              role="button"
+              tabindex="0"
+              aria-label="Flight Booking"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=600&auto=format&fit=crop&q=75"
+                alt="Airport terminal"
+                loading="lazy"
+                width="600"
+                height="800"
+              />
+              <div class="svc-grad"></div>
+              <div class="svc-arrow">
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+              <div class="svc-content">
+                <div class="svc-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+                  </svg>
+                </div>
+                <h3 class="svc-name">Flight Ticketing</h3>
+                <p class="svc-desc">Domestic · International · Charter</p>
+              </div>
+            </article>
+            <!-- Hotels -->
+            <article
+              class="svc-card reveal d3"
+              onclick="location.href='services.html#hotels'"
+              role="button"
+              tabindex="0"
+              aria-label="Hotel Booking"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=600&auto=format&fit=crop&q=75"
+                alt="Luxury hotel lobby"
+                loading="lazy"
+                width="600"
+                height="800"
+              />
+              <div class="svc-grad"></div>
+              <div class="svc-arrow">
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+              <div class="svc-content">
+                <div class="svc-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </div>
+                <h3 class="svc-name">Hotel Booking</h3>
+                <p class="svc-desc">Budget · 3-Star · 5-Star · Worldwide</p>
+              </div>
+            </article>
+            <!-- Tours -->
+            <article
+              class="svc-card reveal d4"
+              onclick="location.href='destinations.html'"
+              role="button"
+              tabindex="0"
+              aria-label="Tour Packages"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop&q=75"
+                alt="Beautiful mountains"
+                loading="lazy"
+                width="600"
+                height="800"
+              />
+              <div class="svc-grad"></div>
+              <div class="svc-arrow">
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </div>
+              <div class="svc-content">
+                <div class="svc-icon">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="svc-name">Tour Packages</h3>
+                <p class="svc-desc">Africa · Middle East · Europe · Asia</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section class="section section-cream" aria-labelledby="why-heading">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <div class="section-eyebrow red">Why Choose Us</div>
+            <h2 class="section-heading" id="why-heading">
+              Ghana's Most <em class="red">Trusted</em> Travel Partner
+            </h2>
+            <p class="section-sub" style="margin: 12px auto 0">
+              Based in Kumasi for over 10 years — serving Ghanaians with honest
+              advice and real results.
+            </p>
+          </div>
+          <div class="why-grid">
+            <article class="why-card reveal d1">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 class="why-title">Licensed &amp; Regulated</h3>
+              <p class="why-text">
+                Officially registered, IATA accredited, and fully compliant with
+                Ghana Tourism Authority standards.
+              </p>
+            </article>
+            <article class="why-card reveal d2">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <h3 class="why-title">Transparent Pricing</h3>
+              <p class="why-text">
+                No hidden charges. Flexible payment plans and honest timelines.
+                What you see is what you pay.
+              </p>
+            </article>
+            <article class="why-card reveal d3">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="why-title">Expert Team</h3>
+              <p class="why-text">
+                Experienced immigration specialists and travel consultants
+                dedicated to making your journey smooth.
+              </p>
+            </article>
+            <article class="why-card reveal d4">
+              <div class="why-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                  <path
+                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"
+                  />
+                </svg>
+              </div>
+              <h3 class="why-title">24/7 Support</h3>
+              <p class="why-text">
+                From visa application to airport departure — every step covered.
+                We're available when you need us most.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONEY EXCHANGE -->
+      <section
+        class="section-sm section-white"
+        aria-labelledby="exchange-heading"
+      >
+        <div class="container">
+          <div class="exchange-strip reveal">
+            <div class="exchange-icon">
+              <svg viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="exchange-body">
+              <h2 class="exchange-title" id="exchange-heading">
+                💱 Money Exchange Services
+              </h2>
+              <p class="exchange-desc">
+                Exchange Ghana Cedis to foreign currency at competitive rates —
+                no hidden charges, immediate payout.
+              </p>
+              <div class="exchange-currencies">
+                <span class="cur-pill">🇺🇸 USD</span>
+                <span class="cur-pill">🇪🇺 EUR</span>
+                <span class="cur-pill">🇬🇧 GBP</span>
+                <span class="cur-pill">🇦🇪 AED</span>
+                <span class="cur-pill">🇨🇦 CAD</span>
+                <span class="cur-pill">🇶🇦 QAR</span>
+                <span class="cur-pill">🇷🇴 RON</span>
+                <span class="cur-pill">🇰🇼 KWD</span>
+              </div>
+            </div>
+            <a
+              href="#"
+              onclick="openRatesModal(event)"
+              class="btn btn-outline-white btn-lg"
+              style="flex-shrink: 0; position: relative; z-index: 1"
+            >
+              Get Live Rates
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIFA 2026 -->
+      <section class="section section-cream" aria-labelledby="fifa-heading">
+        <div class="container">
+          <div class="fifa-split">
+            <div class="fifa-visual reveal-left">
+              <div class="fifa-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&auto=format&fit=crop&q=80"
+                  alt="FIFA World Cup 2026 stadium"
+                  loading="lazy"
+                  width="900"
+                  height="1125"
+                />
+                <div class="fifa-img-overlay"></div>
+                <div class="fifa-img-bottom">
+                  <div class="fifa-loc-line">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                      />
+                      <circle cx="12" cy="10" r="3" /></svg
+                    >USA · Canada · Mexico
+                  </div>
+                  <div class="fifa-label">FIFA 2026</div>
+                </div>
+              </div>
+              <div class="fifa-badge">
+                <div class="from">From just</div>
+                <div class="price">GH₵ 30k</div>
+                <div class="cur">per person</div>
+              </div>
+            </div>
+            <div class="fifa-copy reveal-right">
+              <span class="pill pill-red" style="margin-bottom: 16px"
+                >⚽ Limited Spots — Book Now</span
+              >
+              <h2
+                class="section-heading"
+                id="fifa-heading"
+                style="margin-bottom: 10px"
+              >
+                Witness Ghana at the<br /><em>FIFA World Cup 2026</em>
+              </h2>
+              <p class="section-sub" style="margin-top: 0; margin-bottom: 0">
+                Our all-inclusive package covers ALL of Ghana's group stage
+                fixtures — USA, Canada and Mexico. One package, all the matches,
+                zero stress.
+              </p>
+              <div class="fifa-includes">
+                <div class="fifa-includes-title">
+                  Package Includes (All 3 Ghana Fixtures)
+                </div>
+                <div class="fifa-includes-item">
+                  Ghana vs USA — MetLife Stadium, New Jersey (June 15)
+                </div>
+                <div class="fifa-includes-item">
+                  Ghana vs Brazil — Azteca Stadium, Mexico City (June 22)
+                </div>
+                <div class="fifa-includes-item">
+                  Ghana vs Argentina — SoFi Stadium, Los Angeles (June 27)
+                </div>
+                <div class="fifa-includes-item">
+                  Return flights from Accra + hotel accommodation
+                </div>
+                <div class="fifa-includes-item">
+                  Official match tickets + airport &amp; fan zone transfers
+                </div>
+              </div>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <a href="contact.html" class="btn btn-green btn-lg"
+                  >Register Interest</a
+                >
+                <a
+                  href="packages.html#fifa"
+                  class="btn btn-outline-green btn-lg"
+                  >Full Package Details</a
+                >
+              </div>
+              <p
+                style="
+                  font-size: 12px;
+                  color: var(--gray-400);
+                  margin-top: 14px;
+                "
+              >
+                * Match dates subject to FIFA official draw. Prices vary by
+                accommodation grade.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section section-white" aria-labelledby="reviews-heading">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <div class="section-eyebrow">Client Stories</div>
+            <h2 class="section-heading" id="reviews-heading">
+              What Our <em>Travelers</em> Say
+            </h2>
+            <p class="section-sub" style="margin: 12px auto 0">
+              Real results from real Ghanaians — see why thousands trust OG
+              Kantinka.
+            </p>
+          </div>
+          <div class="testimonial-grid">
+            <article class="testimonial-card reveal d1">
+              <div class="testimonial-quote">"</div>
+              <div class="testimonial-stars" aria-label="5 stars">
+                <span class="star">★</span><span class="star">★</span
+                ><span class="star">★</span><span class="star">★</span
+                ><span class="star">★</span>
+              </div>
+              <p class="testimonial-text">
+                "OG Kantinka processed my UK tourist visa in just 6 working
+                days. Everything was seamless — from the consultation to
+                receiving my passport. I've already referred 4 friends."
+              </p>
+              <div class="testimonial-author">
+                <img
+                  class="testimonial-avatar"
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80&face"
+                  alt="Kwame Asante"
+                  loading="lazy"
+                  width="46"
+                  height="46"
+                />
+                <div>
+                  <div class="testimonial-name">Kwame Asante</div>
+                  <div class="testimonial-role">UK Tourist Visa, Kumasi</div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card reveal d2">
+              <div class="testimonial-quote">"</div>
+              <div class="testimonial-stars" aria-label="5 stars">
+                <span class="star">★</span><span class="star">★</span
+                ><span class="star">★</span><span class="star">★</span
+                ><span class="star">★</span>
+              </div>
+              <p class="testimonial-text">
+                "I got a construction job in Romania through OG Kantinka. Fully
+                transparent — I saw my contract before paying anything. Now
+                earning in Euros and supporting my family."
+              </p>
+              <div class="testimonial-author">
+                <img
+                  class="testimonial-avatar"
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80&face"
+                  alt="Kofi Mensah"
+                  loading="lazy"
+                  width="46"
+                  height="46"
+                />
+                <div>
+                  <div class="testimonial-name">Kofi Mensah</div>
+                  <div class="testimonial-role">Romania Work Placement</div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card reveal d3">
+              <div class="testimonial-quote">"</div>
+              <div class="testimonial-stars" aria-label="5 stars">
+                <span class="star">★</span><span class="star">★</span
+                ><span class="star">★</span><span class="star">★</span
+                ><span class="star">★</span>
+              </div>
+              <p class="testimonial-text">
+                "My Canadian student visa was approved first attempt! The team
+                guided me on every document and interview prep. I'm studying in
+                Toronto now. OG Kantinka made my dream real."
+              </p>
+              <div class="testimonial-author">
+                <img
+                  class="testimonial-avatar"
+                  src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop&q=80&face"
+                  alt="Abena Owusu"
+                  loading="lazy"
+                  width="46"
+                  height="46"
+                />
+                <div>
+                  <div class="testimonial-name">Abena Owusu</div>
+                  <div class="testimonial-role">Study Abroad — Canada</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section
+        class="section"
+        style="background: var(--cream)"
+        aria-labelledby="cta-heading"
+      >
+        <div class="container">
+          <div class="cta-card reveal">
+            <div class="cta-body">
+              <span class="pill pill-gold" style="margin-bottom: 20px"
+                >Free Consultation Available</span
+              >
+              <h2 class="cta-heading" id="cta-heading">
+                Ready to Start Your Journey?
+              </h2>
+              <p class="cta-sub">
+                Visit us in Tafo–Kumasi or New Edubiase. First consultation is
+                always free. Our experts are ready to help you travel, work, or
+                study abroad.
+              </p>
+              <div class="cta-btns">
+                <a href="contact.html" class="btn btn-outline-white btn-xl"
+                  >Book Free Consultation</a
+                >
+                <a href="services.html" class="btn btn-green btn-xl"
+                  >View All Services</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- EXCHANGE RATE MODAL -->
+    <div
+      class="modal-overlay"
+      id="ratesModal"
+      onclick="if(event.target.id==='ratesModal')closeRatesModal()"
+    >
+      <div class="modal-box" style="max-width: 580px">
+        <div class="modal-header">
+          <div class="modal-title">💱 Live Exchange Rates (GHS)</div>
+          <button class="modal-close" onclick="closeRatesModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <p
+            style="
+              font-size: 13.5px;
+              color: var(--gray-500);
+              margin-bottom: 20px;
+            "
+          >
+            Indicative rates fetched live. Contact us for confirmed transaction
+            rates. Minimum exchange: GH₵ 500 equivalent.
+          </p>
+          <div
+            id="ratesGrid"
+            style="display: grid; grid-template-columns: 1fr; gap: 10px"
+          ></div>
+          <div
+            style="display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap"
+          >
+            <a
+              href="contact.html"
+              class="btn btn-green btn-md"
+              style="flex: 1; text-align: center"
+              >Book Exchange Appointment</a
+            >
+            <a
+              href="https://wa.me/233XXXXXXXXX?text=Hello%2C%20I%20want%20to%20exchange%20currency"
+              target="_blank"
+              class="btn btn-ghost btn-md"
+              style="flex: 1; text-align: center"
+              >WhatsApp Us</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="aa">
+            <div class="footer-brand-wrap">
+              <div class="footer-logo-mark">OK</div>
+              <div>
+                <div class="footer-brand-name">OG Kantinka Travel Consult</div>
+                <div class="footer-brand-sub">Your Journey, Our Expertise</div>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Ghana's trusted travel &amp; migration experts based in Kumasi,
+              serving clients nationwide since 2014. IATA accredited.
+            </p>
+            <div class="footer-socials">
+              <a class="footer-social-btn" href="#" aria-label="Facebook"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg
+              ></a>
+              <a class="footer-social-btn" href="#" aria-label="Instagram"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg
+              ></a>
+              <a class="footer-social-btn" href="#" aria-label="WhatsApp"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+              ></a>
+              <a class="footer-social-btn" href="#" aria-label="TikTok"
+                ><svg viewBox="0 0 24 24">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg
+              ></a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-heading">Quick Links</div>
+            <nav class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="about.html">About Us</a>
+              <a href="services.html">All Services</a>
+              <a href="packages.html">Packages</a>
+              <a href="destinations.html">Destinations</a>
+              <a href="contact.html">Book Appointment</a>
+              <a href="blog.html">Travel Blog</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Our Services</div>
+            <nav class="footer-links">
+              <a href="services.html#visa">Visa Assistance</a>
+              <a href="services.html#flights">Flight Ticketing</a>
+              <a href="services.html#hotels">Hotel Booking</a>
+              <a href="services.html#insurance">Travel Insurance</a>
+              <a href="services.html#passport">Passport &amp; Docs</a>
+              <a href="services.html#transfer">Airport Transfer</a>
+              <a href="services.html#exchange">Money Exchange</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Our Branches</div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong
+                  style="
+                    color: rgba(255, 255, 255, 0.72);
+                    font-size: 13px;
+                    display: block;
+                  "
+                  >Tafo, Kumasi</strong
+                ><span style="font-size: 12px"
+                  >Mon–Fri 8am–6pm · Sat 8am–2pm</span
+                >
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong
+                  style="
+                    color: rgba(255, 255, 255, 0.72);
+                    font-size: 13px;
+                    display: block;
+                  "
+                  >New Edubiase</strong
+                ><span style="font-size: 12px">Mon–Fri 8am–5pm</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.35 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                /></svg
+              >+233 XX XXX XXXX
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" /></svg
+              >info@ogkantinkatravel.com
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2025 OG Kantinka Travel Consult. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="sitemap.xml">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      /*HERO PARTICLES*/
+      (function spawnParticles() {
+        const container = document.getElementById("particles");
+        if (!container) return;
+        for (let i = 0; i < 20; i++) {
+          const p = document.createElement("div");
+          p.className = "particle";
+          p.style.cssText = `left:${Math.random() * 100}%;width:${
+            2 + Math.random() * 4
+          }px;height:${2 + Math.random() * 4}px;animation-duration:${
+            9 + Math.random() * 14
+          }s;animation-delay:${Math.random() * 14}s`;
+          container.appendChild(p);
+        }
+      })();
+    </script>
+  </body>
+</html>

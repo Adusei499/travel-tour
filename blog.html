@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Travel Blog | OG Kantinka – Visa Tips, Destination Guides, Travel Advice
+    </title>
+    <meta
+      name="description"
+      content="OG Kantinka Travel Blog — expert guides on Ghana visa processes, travel tips, destination reviews, work abroad advice and study abroad insights from Kumasi, Ghana."
+    />
+    <link rel="canonical" href="https://www.ogkantinkatravel.com/blog.html" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b3c'/><text y='.9em' font-size='58' font-family='Georgia,serif' font-weight='900' fill='white' x='10' font-style='italic'>OK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      /*BLOG LAYOUT*/
+      .blog-layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 52px;
+        align-items: start;
+      }
+      .blog-main {
+      }
+      .blog-sidebar {
+        position: sticky;
+        top: calc(var(--nav-h)+24px);
+      }
+
+      /*CATEGORY FILTER*/
+      .cat-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+      .cat-pill {
+        padding: 8px 20px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gray-500);
+        cursor: pointer;
+        border: 1.5px solid var(--gray-200);
+        background: white;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .cat-pill:hover {
+        background: var(--green-pale);
+        color: var(--green);
+        border-color: var(--green-wash);
+      }
+      .cat-pill.active {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+        box-shadow: var(--shadow-green);
+      }
+
+      /*FEATURED POST*/
+      .featured-post {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        position: relative;
+        aspect-ratio: 16/7;
+        margin-bottom: 36px;
+        cursor: pointer;
+        transition: transform 0.4s var(--ease);
+      }
+      .featured-post:hover {
+        transform: scale(1.01);
+      }
+      .featured-post img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease-out);
+      }
+      .featured-post:hover img {
+        transform: scale(1.04);
+      }
+      .featured-post-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 31, 19, 0.95) 0%,
+          rgba(15, 31, 19, 0.3) 50%,
+          transparent 100%
+        );
+      }
+      .featured-post-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 36px;
+      }
+      .featured-badge {
+        display: inline-block;
+        background: var(--crimson);
+        color: white;
+        padding: 4px 14px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .featured-title {
+        font-family: var(--ff-head);
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+        font-weight: 800;
+        color: white;
+        line-height: 1.15;
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+      }
+      .featured-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.6);
+        font-family: var(--ff-body);
+      }
+      .featured-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .featured-meta svg {
+        width: 13px;
+        height: 13px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+
+      /*BLOG GRID*/
+      .blog-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .blog-card {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        background: white;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        transition: box-shadow 0.3s, transform 0.3s;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+      }
+      .blog-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-5px);
+      }
+      .blog-card-img {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .blog-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s var(--ease-out);
+      }
+      .blog-card:hover .blog-card-img img {
+        transform: scale(1.07);
+      }
+      .blog-cat-tag {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        padding: 4px 12px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+      .tag-visa {
+        background: rgba(26, 107, 60, 0.85);
+        color: white;
+      }
+      .tag-destination {
+        background: rgba(200, 146, 42, 0.9);
+        color: var(--ink);
+      }
+      .tag-work {
+        background: rgba(192, 57, 43, 0.85);
+        color: white;
+      }
+      .tag-study {
+        background: rgba(11, 31, 58, 0.85);
+        color: white;
+      }
+      .tag-tips {
+        background: rgba(26, 107, 60, 0.85);
+        color: white;
+      }
+      .tag-money {
+        background: rgba(26, 77, 43, 0.85);
+        color: white;
+      }
+      .blog-card-body {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .blog-card-title {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--ink);
+        margin-bottom: 8px;
+        line-height: 1.35;
+      }
+      .blog-card-excerpt {
+        font-size: 13px;
+        color: var(--gray-500);
+        line-height: 1.7;
+        flex: 1;
+        margin-bottom: 14px;
+      }
+      .blog-card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--gray-100);
+      }
+      .blog-card-author {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .blog-author-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .blog-author-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--gray-600);
+        font-family: var(--ff-body);
+      }
+      .blog-card-date {
+        font-size: 11.5px;
+        color: var(--gray-400);
+        font-family: var(--ff-body);
+      }
+      .read-more {
+        color: var(--green);
+        font-size: 12.5px;
+        font-weight: 700;
+        font-family: var(--ff-body);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: gap 0.18s;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+      .read-more:hover {
+        gap: 8px;
+      }
+      .read-more svg {
+        width: 13px;
+        height: 13px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.5;
+      }
+
+      /*SIDEBAR WIDGETS*/
+      .sidebar-widget {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 28px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        margin-bottom: 24px;
+      }
+      .sidebar-widget-title {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--ink);
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1.5px solid var(--gray-100);
+      }
+      .popular-post {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--gray-100);
+        cursor: pointer;
+        transition: background 0.18s;
+        border-radius: var(--r-sm);
+        padding-left: 4px;
+      }
+      .popular-post:last-child {
+        border: none;
+      }
+      .popular-post:hover {
+        background: var(--green-pale);
+      }
+      .popular-post-img {
+        width: 60px;
+        height: 60px;
+        border-radius: var(--r-md);
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .popular-post-title {
+        font-family: var(--ff-body);
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--ink);
+        line-height: 1.4;
+        margin-bottom: 4px;
+      }
+      .popular-post-date {
+        font-size: 11px;
+        color: var(--gray-400);
+      }
+      .cat-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cat-list-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: var(--r-md);
+        cursor: pointer;
+        transition: background 0.18s;
+        border: 1.5px solid transparent;
+      }
+      .cat-list-item:hover {
+        background: var(--green-pale);
+        border-color: var(--green-wash);
+      }
+      .cat-list-item-name {
+        font-family: var(--ff-body);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--gray-700);
+      }
+      .cat-list-item-count {
+        background: var(--green-wash);
+        color: var(--green);
+        padding: 2px 10px;
+        border-radius: var(--r-full);
+        font-size: 11.5px;
+        font-weight: 700;
+        font-family: var(--ff-body);
+      }
+      .newsletter-widget {
+        background: linear-gradient(135deg, var(--green-dark), var(--green));
+        border-radius: var(--r-xl);
+        padding: 28px;
+        text-align: center;
+      }
+      .newsletter-widget h4 {
+        font-family: var(--ff-head);
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 8px;
+      }
+      .newsletter-widget p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+      .newsletter-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: var(--r-md);
+        padding: 11px 14px;
+        font-size: 13.5px;
+        color: white;
+        outline: none;
+        font-family: var(--ff-body);
+        transition: border-color 0.18s;
+        margin-bottom: 10px;
+      }
+      .newsletter-input::placeholder {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .newsletter-input:focus {
+        border-color: var(--gold-lt);
+      }
+      .btn-subscribe {
+        width: 100%;
+        background: var(--gold);
+        color: var(--ink);
+        padding: 11px;
+        border-radius: var(--r-md);
+        font-family: var(--ff-body);
+        font-size: 13.5px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.18s;
+      }
+      .btn-subscribe:hover {
+        opacity: 0.88;
+      }
+
+      /*ARTICLE MODAL*/
+      .article-modal .modal-box {
+        max-width: 720px;
+      }
+      .article-hero {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: var(--r-lg) var(--r-lg) 0 0;
+        display: block;
+      }
+      .article-content {
+        padding: 32px;
+      }
+      .article-category {
+        font-family: var(--ff-body);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 8px;
+      }
+      .article-title {
+        font-family: var(--ff-head);
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .article-meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 12.5px;
+        color: var(--gray-400);
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--gray-200);
+        font-family: var(--ff-body);
+        flex-wrap: wrap;
+      }
+      .article-author-img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .article-body {
+        font-size: 15px;
+        color: var(--gray-600);
+        line-height: 1.85;
+      }
+      .article-body h3 {
+        font-family: var(--ff-head);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 24px 0 10px;
+      }
+      .article-body p {
+        margin-bottom: 14px;
+      }
+      .article-body ul {
+        margin: 10px 0 14px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .article-body ul li {
+        list-style: disc;
+        font-size: 14.5px;
+        color: var(--gray-600);
+        line-height: 1.7;
+      }
+      .article-body .callout {
+        background: var(--green-pale);
+        border-left: 4px solid var(--green);
+        border-radius: 0 var(--r-md) var(--r-md) 0;
+        padding: 16px 20px;
+        margin: 20px 0;
+        font-size: 14px;
+        color: var(--green-dark);
+        font-weight: 500;
+      }
+
+      @media (max-width: 1024px) {
+        .blog-layout {
+          grid-template-columns: 1fr;
+        }
+        .blog-sidebar {
+          position: static;
+        }
+      }
+      @media (max-width: 600px) {
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+        .cat-pills {
+          gap: 6px;
+        }
+        .featured-post-body {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader">
+      <svg
+        class="preloader-plane"
+        width="60"
+        height="60"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--gold-lt)"
+        stroke-width="1.4"
+      >
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+      </svg>
+      <div class="preloader-logo">OG <span>Kantinka</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+    <div id="scroll-progress"><div id="scroll-progress-bar"></div></div>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+    </button>
+    <div id="toast" role="alert" aria-live="polite"></div>
+    <div class="wa-float">
+      <div class="wa-tooltip">Chat on WhatsApp</div>
+      <a
+        href="https://wa.me/233XXXXXXXXX"
+        class="wa-btn"
+        aria-label="WhatsApp"
+        target="_blank"
+        rel="noopener"
+        ><svg viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M11.95 1C5.925 1 1 5.925 1 11.95c0 2.111.55 4.086 1.515 5.804L1 23l5.404-1.476A10.913 10.913 0 0 0 11.95 22.9C17.975 22.9 23 17.975 23 11.95 23 5.925 17.975 1 11.95 1z"
+          /></svg
+      ></a>
+    </div>
+    <div id="cookieBanner" role="dialog">
+      <p class="cookie-text">
+        We use cookies to improve your experience.
+        <a href="#">Privacy Policy</a>
+      </p>
+      <div class="cookie-btns">
+        <button class="btn-cookie-accept" id="cookieAccept">Accept All</button
+        ><button class="btn-cookie-decline" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+
+    <nav class="site-nav" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo-wrap"
+          ><div class="nav-logo-mark"><span>OK</span></div>
+          <div class="nav-brand">
+            OG Kantinka<small>Travel Consult</small>
+          </div></a
+        >
+        <div class="nav-links">
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="services.html">Services</a>
+          <a href="packages.html">Packages</a
+          ><a href="destinations.html">Destinations</a>
+          <a href="contact.html">Contact</a
+          ><a href="blog.html" class="active">Blog</a>
+        </div>
+        <a href="contact.html" class="btn-nav">Book Appointment</a>
+        <button
+          class="burger"
+          id="burger"
+          onclick="toggleMenu()"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="index.html" onclick="closeMenu()">Home</a
+      ><a href="about.html" onclick="closeMenu()">About</a>
+      <a href="services.html" onclick="closeMenu()">Services</a
+      ><a href="packages.html" onclick="closeMenu()">Packages</a>
+      <a href="destinations.html" onclick="closeMenu()">Destinations</a
+      ><a href="contact.html" onclick="closeMenu()">Contact</a>
+      <a href="blog.html" class="active" onclick="closeMenu()">Blog</a>
+      <a href="contact.html" class="btn-nav" onclick="closeMenu()"
+        >Book Appointment</a
+      >
+    </nav>
+
+    <main>
+      <header class="page-hero">
+        <div class="page-hero-bg">
+          <img
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1400&auto=format&fit=crop&q=60"
+            alt=""
+            loading="eager"
+            width="1400"
+            height="800"
+          />
+        </div>
+        <div class="page-hero-body">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a><span class="sep">›</span
+            ><span class="current">Travel Blog</span>
+          </div>
+          <div class="page-eyebrow">Expert Travel Knowledge</div>
+          <h1 class="page-hero-title">
+            Travel Guides &amp;<br /><span>Insider Tips</span>
+          </h1>
+          <p class="page-hero-sub">
+            Visa how-tos, destination guides, work abroad stories, study abroad
+            advice and practical travel tips — from the experts at OG Kantinka.
+          </p>
+        </div>
+      </header>
+
+      <section class="section section-white" aria-label="Blog articles">
+        <div class="container">
+          <div class="blog-layout">
+            <!-- MAIN CONTENT -->
+            <div class="blog-main">
+              <!-- CATEGORY PILLS -->
+              <div class="cat-pills" role="tablist">
+                <button class="cat-pill active" onclick="filterCat('all',this)">
+                  🌍 All Articles
+                </button>
+                <button class="cat-pill" onclick="filterCat('visa',this)">
+                  📋 Visa Guides
+                </button>
+                <button
+                  class="cat-pill"
+                  onclick="filterCat('destination',this)"
+                >
+                  ✈️ Destinations
+                </button>
+                <button class="cat-pill" onclick="filterCat('work',this)">
+                  💼 Work Abroad
+                </button>
+                <button class="cat-pill" onclick="filterCat('study',this)">
+                  🎓 Study Abroad
+                </button>
+                <button class="cat-pill" onclick="filterCat('tips',this)">
+                  💡 Travel Tips
+                </button>
+                <button class="cat-pill" onclick="filterCat('money',this)">
+                  💱 Money &amp; Finance
+                </button>
+              </div>
+
+              <!-- FEATURED ARTICLE -->
+              <div class="featured-post reveal" onclick="openArticle('ukVisa')">
+                <img
+                  src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=1200&auto=format&fit=crop&q=75"
+                  alt="London UK flag Union Jack"
+                  loading="lazy"
+                  width="1200"
+                  height="525"
+                />
+                <div class="featured-post-overlay"></div>
+                <div class="featured-post-body">
+                  <div class="featured-badge">📋 Visa Guide — Featured</div>
+                  <h2 class="featured-title">
+                    Complete Guide: How to Get a UK Visitor Visa from Ghana in
+                    2025
+                  </h2>
+                  <div class="featured-meta">
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="7" r="4" />
+                        <path
+                          d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                        /></svg
+                      >Ama Boateng</span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" /></svg
+                      >November 12, 2025</span
+                    >
+                    <span
+                      ><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" /></svg
+                      >8 min read</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- BLOG GRID -->
+              <div class="blog-grid">
+                <article
+                  class="blog-card reveal d1"
+                  data-cat="destination"
+                  onclick="openArticle('dubai')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&auto=format&fit=crop&q=75"
+                      alt="Dubai"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-destination"
+                      >Destination</span
+                    >
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      Dubai on a Budget: What Ghanaian Travellers Need to Know
+                      Before They Go
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      Flying to Dubai from Accra doesn't have to break the bank.
+                      Here's how to plan a 7-night Dubai trip without
+                      overspending...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=60&auto=format&fit=crop&q=80"
+                          alt="Emmanuel Kantinka"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">E. Kantinka</span>
+                      </div>
+                      <span class="blog-card-date">Oct 28, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d2"
+                  data-cat="work"
+                  onclick="openArticle('romania')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&auto=format&fit=crop&q=75"
+                      alt="Romania truck driver"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-work">Work Abroad</span>
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      Working in Romania as a Ghanaian: What the Contract Should
+                      Say
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      Before signing any work-abroad contract for Romania or
+                      Europe, these are the exact clauses you must check to
+                      protect yourself...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=60&auto=format&fit=crop&q=80"
+                          alt="Nana Kwesi"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">N. K. Appiah</span>
+                      </div>
+                      <span class="blog-card-date">Oct 15, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d1"
+                  data-cat="visa"
+                  onclick="openArticle('schengen')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&auto=format&fit=crop&q=75"
+                      alt="Paris Eiffel Tower Europe"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-visa">Visa Guide</span>
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      Schengen Visa from Ghana: Documents, Timeline and Common
+                      Rejection Reasons
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      The Schengen visa is the most commonly rejected visa type
+                      for Ghanaians. Here's exactly why rejections happen and
+                      how to avoid them...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=60&auto=format&fit=crop&q=80"
+                          alt="Ama Boateng"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">A. Boateng</span>
+                      </div>
+                      <span class="blog-card-date">Sep 30, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d2"
+                  data-cat="study"
+                  onclick="openArticle('canada')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=600&auto=format&fit=crop&q=75"
+                      alt="Canada university campus"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-study">Study Abroad</span>
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      Why Canada is Now the #1 Study Destination for Ghanaian
+                      Students
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      The Post-Graduation Work Permit and PR pathway make Canada
+                      unbeatable for Ghanaian students. Here's the full picture
+                      in 2025...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=60&auto=format&fit=crop&q=80"
+                          alt="Akosua Frimpong"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">A. Frimpong</span>
+                      </div>
+                      <span class="blog-card-date">Sep 18, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d1"
+                  data-cat="tips"
+                  onclick="openArticle('packing')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&auto=format&fit=crop&q=75"
+                      alt="Travel packing suitcase"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-tips">Travel Tips</span>
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      The Ultimate Packing Checklist for Long-Haul Flights from
+                      Accra
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      What to pack, what to leave behind and what every Ghanaian
+                      traveller always forgets on long-haul international
+                      flights...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=60&auto=format&fit=crop&q=80"
+                          alt="Emmanuel Kantinka"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">E. Kantinka</span>
+                      </div>
+                      <span class="blog-card-date">Sep 5, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d2"
+                  data-cat="money"
+                  onclick="openArticle('exchange')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=600&auto=format&fit=crop&q=75"
+                      alt="Currency exchange money"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-money"
+                      >Money &amp; Finance</span
+                    >
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      Best Ways to Carry Money Abroad as a Ghanaian Traveller in
+                      2025
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      Cash, forex cards, mobile money — what works best in
+                      Dubai, the UK and Europe when you travel from Ghana...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=60&auto=format&fit=crop&q=80"
+                          alt="Ama Boateng"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">A. Boateng</span>
+                      </div>
+                      <span class="blog-card-date">Aug 22, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d1"
+                  data-cat="destination"
+                  onclick="openArticle('maldives')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&auto=format&fit=crop&q=75"
+                      alt="Maldives overwater bungalow"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-destination"
+                      >Destination</span
+                    >
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      Maldives on a Budget: Is It Actually Possible for Ghanaian
+                      Travellers?
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      Maldives has a reputation as ultra-luxury, but guesthouses
+                      on local islands have changed everything. Here's how to
+                      visit for less...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=60&auto=format&fit=crop&q=80"
+                          alt="Emmanuel Kantinka"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">E. Kantinka</span>
+                      </div>
+                      <span class="blog-card-date">Aug 10, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+
+                <article
+                  class="blog-card reveal d2"
+                  data-cat="visa"
+                  onclick="openArticle('usVisa')"
+                >
+                  <div class="blog-card-img">
+                    <img
+                      src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=600&auto=format&fit=crop&q=75"
+                      alt="New York USA Statue of Liberty"
+                      loading="lazy"
+                      width="600"
+                      height="300"
+                    /><span class="blog-cat-tag tag-visa">Visa Guide</span>
+                  </div>
+                  <div class="blog-card-body">
+                    <h3 class="blog-card-title">
+                      How to Prepare for Your US B1/B2 Visa Interview as a
+                      Ghanaian Applicant
+                    </h3>
+                    <p class="blog-card-excerpt">
+                      The US visa interview is the biggest hurdle for Ghanaians.
+                      These are the exact questions you'll be asked and how to
+                      answer them...
+                    </p>
+                    <div class="blog-card-meta">
+                      <div class="blog-card-author">
+                        <img
+                          class="blog-author-avatar"
+                          src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=60&auto=format&fit=crop&q=80"
+                          alt="Ama Boateng"
+                          loading="lazy"
+                          width="28"
+                          height="28"
+                        /><span class="blog-author-name">A. Boateng</span>
+                      </div>
+                      <span class="blog-card-date">Jul 28, 2025</span>
+                    </div>
+                    <button class="read-more">
+                      Read More
+                      <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </button>
+                  </div>
+                </article>
+              </div>
+              <!-- END BLOG GRID -->
+
+              <!-- LOAD MORE -->
+              <div style="text-align: center; margin-top: 40px" class="reveal">
+                <button
+                  class="btn btn-outline-green btn-lg"
+                  onclick="showToast('More articles coming soon!','success')"
+                >
+                  Load More Articles
+                </button>
+              </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <aside class="blog-sidebar reveal-right">
+              <!-- POPULAR POSTS -->
+              <div class="sidebar-widget">
+                <div class="sidebar-widget-title">🔥 Popular Articles</div>
+                <div class="popular-post" onclick="openArticle('ukVisa')">
+                  <img
+                    class="popular-post-img"
+                    src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=120&auto=format&fit=crop&q=75"
+                    alt="UK"
+                    loading="lazy"
+                    width="60"
+                    height="60"
+                  />
+                  <div>
+                    <div class="popular-post-title">
+                      Complete UK Visitor Visa Guide from Ghana 2025
+                    </div>
+                    <div class="popular-post-date">Nov 12, 2025</div>
+                  </div>
+                </div>
+                <div class="popular-post" onclick="openArticle('schengen')">
+                  <img
+                    class="popular-post-img"
+                    src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=120&auto=format&fit=crop&q=75"
+                    alt="Paris"
+                    loading="lazy"
+                    width="60"
+                    height="60"
+                  />
+                  <div>
+                    <div class="popular-post-title">
+                      Schengen Visa: Documents, Timeline and Rejection Reasons
+                    </div>
+                    <div class="popular-post-date">Sep 30, 2025</div>
+                  </div>
+                </div>
+                <div class="popular-post" onclick="openArticle('canada')">
+                  <img
+                    class="popular-post-img"
+                    src="https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=120&auto=format&fit=crop&q=75"
+                    alt="Canada"
+                    loading="lazy"
+                    width="60"
+                    height="60"
+                  />
+                  <div>
+                    <div class="popular-post-title">
+                      Why Canada is the #1 Study Destination for Ghanaians
+                    </div>
+                    <div class="popular-post-date">Sep 18, 2025</div>
+                  </div>
+                </div>
+                <div class="popular-post" onclick="openArticle('romania')">
+                  <img
+                    class="popular-post-img"
+                    src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=120&auto=format&fit=crop&q=75"
+                    alt="Romania"
+                    loading="lazy"
+                    width="60"
+                    height="60"
+                  />
+                  <div>
+                    <div class="popular-post-title">
+                      Working in Romania: What Your Contract Must Say
+                    </div>
+                    <div class="popular-post-date">Oct 15, 2025</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CATEGORIES -->
+              <div class="sidebar-widget">
+                <div class="sidebar-widget-title">📂 Categories</div>
+                <div class="cat-list">
+                  <div
+                    class="cat-list-item"
+                    onclick="filterCat('visa',document.querySelector('[onclick*=visa]'))"
+                  >
+                    <span class="cat-list-item-name">📋 Visa Guides</span
+                    ><span class="cat-list-item-count">12</span>
+                  </div>
+                  <div
+                    class="cat-list-item"
+                    onclick="filterCat('destination',document.querySelector('[onclick*=destination]'))"
+                  >
+                    <span class="cat-list-item-name">✈️ Destinations</span
+                    ><span class="cat-list-item-count">9</span>
+                  </div>
+                  <div
+                    class="cat-list-item"
+                    onclick="filterCat('work',document.querySelector('[onclick*=work]'))"
+                  >
+                    <span class="cat-list-item-name">💼 Work Abroad</span
+                    ><span class="cat-list-item-count">7</span>
+                  </div>
+                  <div
+                    class="cat-list-item"
+                    onclick="filterCat('study',document.querySelector('[onclick*=study]'))"
+                  >
+                    <span class="cat-list-item-name">🎓 Study Abroad</span
+                    ><span class="cat-list-item-count">8</span>
+                  </div>
+                  <div
+                    class="cat-list-item"
+                    onclick="filterCat('tips',document.querySelector('[onclick*=tips]'))"
+                  >
+                    <span class="cat-list-item-name">💡 Travel Tips</span
+                    ><span class="cat-list-item-count">15</span>
+                  </div>
+                  <div
+                    class="cat-list-item"
+                    onclick="filterCat('money',document.querySelector('[onclick*=money]'))"
+                  >
+                    <span class="cat-list-item-name"
+                      >💱 Money &amp; Finance</span
+                    ><span class="cat-list-item-count">5</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA WIDGET -->
+              <div
+                class="sidebar-widget"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    var(--ink),
+                    var(--ink-mid)
+                  );
+                  border-color: transparent;
+                "
+              >
+                <div style="font-size: 2rem; margin-bottom: 12px">🗓️</div>
+                <h4
+                  style="
+                    font-family: var(--ff-head);
+                    font-size: 1rem;
+                    font-weight: 800;
+                    color: white;
+                    margin-bottom: 8px;
+                  "
+                >
+                  Need Expert Advice?
+                </h4>
+                <p
+                  style="
+                    font-size: 13px;
+                    color: rgba(255, 255, 255, 0.65);
+                    line-height: 1.65;
+                    margin-bottom: 16px;
+                  "
+                >
+                  Stop Googling. Book a free 30-minute consultation with our
+                  travel experts in Kumasi.
+                </p>
+                <a
+                  href="contact.html"
+                  class="btn btn-green btn-sm"
+                  style="width: 100%; justify-content: center"
+                  >Book Free Consultation</a
+                >
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ARTICLE MODAL -->
+    <div
+      class="modal-overlay article-modal"
+      id="articleModal"
+      onclick="if(event.target.id==='articleModal')closeArticle()"
+    >
+      <div class="modal-box" style="max-width: 720px">
+        <div class="modal-header">
+          <div class="modal-title" id="articleModalTitle">Article</div>
+          <button class="modal-close" onclick="closeArticle()">✕</button>
+        </div>
+        <div
+          id="articleModalContent"
+          style="overflow-y: auto; max-height: 75vh"
+        ></div>
+      </div>
+    </div>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-wrap">
+              <div class="footer-logo-mark">OK</div>
+              <div>
+                <div class="footer-brand-name">OG Kantinka Travel Consult</div>
+                <div class="footer-brand-sub">Your Journey, Our Expertise</div>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Ghana's trusted travel experts. Two branches in the Ashanti
+              Region. IATA accredited.
+            </p>
+            <div class="footer-socials">
+              <a class="footer-social-btn" href="#" aria-label="Facebook"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  /></svg></a
+              ><a class="footer-social-btn" href="#" aria-label="Instagram"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a
+              ><a class="footer-social-btn" href="#" aria-label="WhatsApp"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-heading">Quick Links</div>
+            <nav class="footer-links">
+              <a href="index.html">Home</a><a href="about.html">About Us</a
+              ><a href="services.html">Services</a
+              ><a href="packages.html">Packages</a
+              ><a href="destinations.html">Destinations</a
+              ><a href="contact.html">Book Appointment</a
+              ><a href="blog.html">Blog</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Blog Topics</div>
+            <nav class="footer-links">
+              <a href="#">Visa Guides</a><a href="#">Destination Reviews</a
+              ><a href="#">Work Abroad Advice</a
+              ><a href="#">Study Abroad Tips</a><a href="#">Travel Tips</a
+              ><a href="#">Money &amp; Finance</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Contact</div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong
+                  style="
+                    color: rgba(255, 255, 255, 0.72);
+                    font-size: 13px;
+                    display: block;
+                  "
+                  >Tafo, Kumasi</strong
+                ><span style="font-size: 12px">Mon–Fri 8am–6pm</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.35 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                /></svg
+              >+233 XX XXX XXXX
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2025 OG Kantinka Travel Consult. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      /*CATEGORY FILTER*/
+      function filterCat(cat, btn) {
+        document
+          .querySelectorAll(".cat-pill")
+          .forEach((p) => p.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        document.querySelectorAll(".blog-card[data-cat]").forEach((card) => {
+          card.style.display =
+            cat === "all" || card.dataset.cat === cat ? "" : "none";
+        });
+      }
+
+      /*ARTICLE DATA*/
+      const articles = {
+        ukVisa: {
+          title:
+            "Complete Guide: How to Get a UK Visitor Visa from Ghana in 2025",
+          category: "📋 Visa Guide",
+          author: "Ama Boateng, Visa & Immigration Manager",
+          date: "November 12, 2025",
+          readTime: "8 min read",
+          img: "https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>Overview</h3>
+      <p>The UK Standard Visitor Visa is one of the most applied-for visas by Ghanaians — and also one of the most refused if applications are not prepared correctly. This guide walks you through the entire process for 2025.</p>
+      <div class="callout">💡 OG Kantinka has a 98% UK visa approval rate. Our service fee is GH₵ 900, separate from the embassy fee.</div>
+      <h3>Documents You Must Submit</h3>
+      <ul>
+        <li>Valid Ghanaian passport with at least 6 months validity beyond your travel date</li>
+        <li>UK Visas and Immigration online application form (completed and printed)</li>
+        <li>Bank statements for the last 6 months (showing consistent balance, not just recent deposits)</li>
+        <li>Proof of employment: letter from employer, payslips for 3 months, company registration</li>
+        <li>Proof of accommodation in the UK: hotel booking or letter of invitation from host</li>
+        <li>Return flight itinerary (not necessarily a purchased ticket)</li>
+        <li>Travel insurance covering your entire UK stay</li>
+        <li>Evidence of ties to Ghana: property ownership, family, business registration</li>
+      </ul>
+      <h3>The Bank Statement Issue</h3>
+      <p>The most common reason for UK visa refusals from Ghana is suspicious bank statement activity. UK entry clearance officers look for "funds parking" — large sums deposited shortly before the application. Your account should show steady income and savings over at least 6 months.</p>
+      <h3>Processing Time in 2025</h3>
+      <p>Standard processing takes 15 working days from the date of biometric submission. Priority processing (an additional fee) reduces this to 5 working days. We recommend applying at least 6 weeks before your travel date.</p>
+      <h3>What to Do If Refused</h3>
+      <p>A refusal is not permanent. We analyse every refusal we receive and help clients prepare stronger reapplications. Most refusals are overcome within 3–6 months with the right documentation.</p>
+      <div class="callout">📞 Book a free UK visa consultation with our team — we'll assess your documents before you apply.</div>
+    `,
+        },
+        schengen: {
+          title:
+            "Schengen Visa from Ghana: Documents, Timeline and Common Rejection Reasons",
+          category: "📋 Visa Guide",
+          author: "Ama Boateng, Visa & Immigration Manager",
+          date: "September 30, 2025",
+          readTime: "7 min read",
+          img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>What is the Schengen Visa?</h3>
+      <p>The Schengen visa allows you to travel across 27 European countries on a single visa. For Ghanaians, it is processed through the embassy of the country you'll spend the most time in.</p>
+      <h3>Key Documents Required</h3>
+      <ul>
+        <li>Valid passport (minimum 6 months validity, 2 blank pages)</li>
+        <li>2 recent passport photographs (white background, biometric)</li>
+        <li>Travel medical insurance (minimum €30,000 cover — required for Schengen)</li>
+        <li>Bank statements (last 3–6 months)</li>
+        <li>Hotel or accommodation bookings for entire trip</li>
+        <li>Return flight booking</li>
+        <li>Proof of employment or business ownership</li>
+        <li>Completed Schengen application form</li>
+      </ul>
+      <h3>Top 5 Reasons Schengen Visas Are Refused for Ghanaians</h3>
+      <ul>
+        <li>Insufficient proof of financial means</li>
+        <li>Travel insurance does not meet the €30,000 minimum requirement</li>
+        <li>Weak ties to Ghana — no evidence you'll return home</li>
+        <li>Incomplete documentation</li>
+        <li>Previous visa overstay on record</li>
+      </ul>
+      <div class="callout">✅ OG Kantinka's Schengen visa service includes full document review before submission. We handle France, Germany, Netherlands, Greece and all other Schengen countries.</div>
+    `,
+        },
+        dubai: {
+          title:
+            "Dubai on a Budget: What Ghanaian Travellers Need to Know Before They Go",
+          category: "✈️ Destination Guide",
+          author: "Emmanuel Kantinka, CEO",
+          date: "October 28, 2025",
+          readTime: "6 min read",
+          img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>Is Dubai Affordable for Ghanaians?</h3>
+      <p>Dubai has a reputation for excess — but it doesn't have to be expensive. With the right planning, a 7-night trip from Accra is very achievable on a moderate budget.</p>
+      <h3>Flights from Accra to Dubai</h3>
+      <p>Ethiopian Airlines, Kenya Airways and flydubai offer competitive fares from Kotoka International Airport. Booking 6–8 weeks in advance typically gets the best prices. Expect to pay between GH₵ 4,000–7,000 for return economy flights.</p>
+      <h3>Where to Stay</h3>
+      <ul>
+        <li>Budget: Deira and Bur Dubai area — 3-star hotels from USD $40/night</li>
+        <li>Mid-range: Dubai Marina area — 4-star from USD $80/night</li>
+        <li>Luxury: Downtown Dubai or Palm — 5-star from USD $200+/night</li>
+      </ul>
+      <h3>Free and Low-Cost Activities</h3>
+      <ul>
+        <li>Dubai Fountain show (free, every 30 minutes from 6pm)</li>
+        <li>Old Dubai: Al Fahidi Historic District and Spice Souk (free)</li>
+        <li>Jumeirah Beach (free public beach access)</li>
+        <li>Dubai Frame observation deck (USD $14)</li>
+        <li>Desert safari day trip (from USD $35)</li>
+      </ul>
+      <div class="callout">🌍 OG Kantinka's Dubai City Tour package starts from GH₵ 12,000 including flights, hotel and transfers. Ask about group discounts.</div>
+    `,
+        },
+        romania: {
+          title:
+            "Working in Romania as a Ghanaian: What the Contract Should Say",
+          category: "💼 Work Abroad",
+          author: "Nana Kwesi Appiah, Work Abroad Coordinator",
+          date: "October 15, 2025",
+          readTime: "9 min read",
+          img: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>Why Romania?</h3>
+      <p>Romania's EU membership means workers gain European working rights, access to Romanian social security and the ability to travel across the Schengen zone. Many Ghanaians in Romania earn between €800–1,400/month net in manufacturing and logistics roles.</p>
+      <h3>What Your Contract Must Include</h3>
+      <ul>
+        <li>Full legal name of the Romanian employer (verify this against Romanian company registry)</li>
+        <li>Your exact job title, duties and working hours</li>
+        <li>Monthly gross salary in Euros (NOT in GHS — protect yourself from exchange rate manipulation)</li>
+        <li>Accommodation arrangements: who pays and what standard</li>
+        <li>Meal provisions or food allowance</li>
+        <li>Duration of contract and renewal terms</li>
+        <li>Return flight provisions if contract ends early</li>
+        <li>Health insurance cover during employment</li>
+      </ul>
+      <h3>Red Flags to Walk Away From</h3>
+      <ul>
+        <li>Any agency asking for money BEFORE showing you a signed contract</li>
+        <li>Vague salary listed as "to be discussed after arrival"</li>
+        <li>No employer name or address on the contract</li>
+        <li>Promises of salary much higher than market rate</li>
+      </ul>
+      <div class="callout">🛡️ At OG Kantinka, you see your full signed contract before paying any processing fees. We have worked with our Romanian employer partners for 5+ years.</div>
+    `,
+        },
+        canada: {
+          title:
+            "Why Canada is Now the #1 Study Destination for Ghanaian Students",
+          category: "🎓 Study Abroad",
+          author: "Akosua Frimpong, Study Abroad Advisor",
+          date: "September 18, 2025",
+          readTime: "7 min read",
+          img: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>The Canada Advantage</h3>
+      <p>Canada has overtaken the USA and UK as the most popular study destination for Ghanaian students — and for good reason. The combination of quality education, reasonable tuition fees, and the clearest pathway to permanent residency makes it unbeatable.</p>
+      <h3>Post-Graduation Work Permit (PGWP)</h3>
+      <p>Upon graduation from a designated learning institution in Canada, international students are eligible for a PGWP of up to 3 years. This allows you to work full-time anywhere in Canada and accumulate the Canadian work experience needed for permanent residency.</p>
+      <h3>Top Universities Accepting Ghanaian Students</h3>
+      <ul>
+        <li>University of Toronto — one of the world's top 25 universities</li>
+        <li>University of British Columbia — strong scholarship opportunities</li>
+        <li>McGill University — bilingual (English/French) advantage</li>
+        <li>Ontario Tech, Ryerson, Carleton — excellent for technology programs</li>
+        <li>Cape Breton University — specifically recruiting African students</li>
+      </ul>
+      <h3>Cost of Study in Canada</h3>
+      <ul>
+        <li>Tuition: CAD $15,000–$35,000/year (varies by program and university)</li>
+        <li>Living costs: CAD $12,000–$15,000/year</li>
+        <li>Part-time work: 20 hrs/week allowed during studies</li>
+      </ul>
+      <div class="callout">📚 OG Kantinka provides end-to-end Canada study support — school selection, application, study permit and pre-departure orientation. Book a free assessment today.</div>
+    `,
+        },
+        packing: {
+          title:
+            "The Ultimate Packing Checklist for Long-Haul Flights from Accra",
+          category: "💡 Travel Tips",
+          author: "Emmanuel Kantinka, CEO",
+          date: "September 5, 2025",
+          readTime: "5 min read",
+          img: "https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>Before You Pack: Airline Baggage Rules</h3>
+      <p>Always check your specific airline's baggage allowance before packing. Economy class on most carriers from Accra allows 23kg checked baggage and 7–10kg hand luggage. Overweight bags at Kotoka Airport can be costly.</p>
+      <h3>Documents (Carry in Hand Luggage — NEVER checked baggage)</h3>
+      <ul>
+        <li>Passport + visa + any supporting immigration documents</li>
+        <li>Boarding pass (printed or digital)</li>
+        <li>Travel insurance certificate</li>
+        <li>Hotel booking confirmation</li>
+        <li>Emergency contact list (printed)</li>
+        <li>Foreign currency / forex card</li>
+      </ul>
+      <h3>Comfort Items for Long Flights</h3>
+      <ul>
+        <li>Neck pillow and eye mask — flights from Accra to Dubai or London are 7–8 hours</li>
+        <li>Noise-cancelling earphones</li>
+        <li>Compression socks (reduces deep vein thrombosis risk on long flights)</li>
+        <li>Empty refillable water bottle (fill after security)</li>
+        <li>Lip balm and moisturiser (airplane air is very dry)</li>
+      </ul>
+      <h3>What Ghanaians Commonly Forget</h3>
+      <ul>
+        <li>Universal travel adapter (plugs in UK, Europe, USA are all different from Ghana)</li>
+        <li>Prescription medications in original labelled packaging</li>
+        <li>Photocopies of all important documents kept separately from originals</li>
+        <li>A small padlock for hostel lockers</li>
+      </ul>
+      <div class="callout">✈️ OG Kantinka offers full pre-departure orientation for all clients. We walk you through everything you need from departure to arrival.</div>
+    `,
+        },
+        exchange: {
+          title:
+            "Best Ways to Carry Money Abroad as a Ghanaian Traveller in 2025",
+          category: "💱 Money & Finance",
+          author: "Ama Boateng",
+          date: "August 22, 2025",
+          readTime: "6 min read",
+          img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>Options Available to Ghanaian Travellers</h3>
+      <p>Carrying your money in the right form can save you significant losses to exchange fees and unfavourable rates. Here are your main options when travelling from Ghana.</p>
+      <h3>Cash (Foreign Currency)</h3>
+      <p>The safest and most widely accepted option. Exchange your Cedis to USD, EUR, GBP or the local currency at a reputable bureau (like OG Kantinka) before departure. Rates at foreign airports and hotels are typically 10–15% worse than in Ghana.</p>
+      <h3>Forex/Travel Cards</h3>
+      <p>Cards like Wise, Revolut or Caxton allow you to load multiple currencies at competitive exchange rates. These work anywhere Visa/Mastercard is accepted and can be topped up from Ghana via mobile money or bank transfer.</p>
+      <h3>Mobile Money Abroad</h3>
+      <p>MTN Mobile Money and Vodafone Cash can be used for international transfers in some countries, but fees are high for withdrawal abroad. Use these primarily to receive money from family in Ghana if needed.</p>
+      <h3>What NOT to Do</h3>
+      <ul>
+        <li>Never exchange money with street vendors — risk of counterfeit notes and robbery</li>
+        <li>Don't carry all your money in one place — split between wallet, bag and hotel safe</li>
+        <li>Avoid exchanging at airport arrivals halls where rates are worst</li>
+      </ul>
+      <div class="callout">💱 OG Kantinka offers competitive forex exchange in USD, EUR, GBP, AED and more — visit our Tafo branch or call to get today's rates.</div>
+    `,
+        },
+        maldives: {
+          title:
+            "Maldives on a Budget: Is It Actually Possible for Ghanaian Travellers?",
+          category: "✈️ Destination Guide",
+          author: "Emmanuel Kantinka, CEO",
+          date: "August 10, 2025",
+          readTime: "5 min read",
+          img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>The Budget Maldives Revolution</h3>
+      <p>The Maldives was once exclusively for the ultra-wealthy — think $1,000-per-night overwater bungalows. But local island guesthouses have changed everything. For Ghanaian travellers, a Maldives trip is now achievable at a fraction of the cost.</p>
+      <h3>Local Island vs Resort Island</h3>
+      <p>Resort islands are private and require a speedboat transfer — prices here start from $200/night. Local inhabited islands like Maafushi, Dhigurah and Thulusdhoo have guesthouses from $60–100/night. The beaches are public and equally beautiful.</p>
+      <h3>Getting to the Maldives from Ghana</h3>
+      <ul>
+        <li>Fly Accra → Male (via Dubai, Doha, Sri Lanka or Singapore)</li>
+        <li>Return flights typically USD $700–1,100 from Ghana</li>
+        <li>Speed boat transfer to local island: USD $25–50</li>
+        <li>No visa required for Ghanaians — free 30-day stamp on arrival</li>
+      </ul>
+      <h3>Budget Breakdown (per person, 5 nights)</h3>
+      <ul>
+        <li>Flights (return from Accra): ~GH₵ 5,000–7,000</li>
+        <li>Guesthouse (5 nights local island): ~GH₵ 2,400</li>
+        <li>Food and activities: ~GH₵ 1,500</li>
+        <li>Total budget option: ~GH₵ 9,000–11,000</li>
+      </ul>
+      <div class="callout">🏝 OG Kantinka's Maldives package (from GH₵ 20,000) includes luxury overwater villa, all meals, return flights and transfers. Ask about budget options too.</div>
+    `,
+        },
+        usVisa: {
+          title:
+            "How to Prepare for Your US B1/B2 Visa Interview as a Ghanaian Applicant",
+          category: "📋 Visa Guide",
+          author: "Ama Boateng, Visa & Immigration Manager",
+          date: "July 28, 2025",
+          readTime: "8 min read",
+          img: "https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=900&auto=format&fit=crop&q=75",
+          body: `
+      <h3>The US Visa Interview: Why It Matters</h3>
+      <p>Unlike UK or Schengen visas which are decided based on documents alone, the US B1/B2 visa requires an in-person interview at the US Embassy in Accra. The consular officer's impression of you matters enormously.</p>
+      <h3>Questions You Will Be Asked</h3>
+      <ul>
+        <li>"What is the purpose of your visit to the United States?"</li>
+        <li>"Who is paying for your trip?"</li>
+        <li>"How long do you intend to stay?"</li>
+        <li>"Do you have family or friends in the US?"</li>
+        <li>"What do you do for work in Ghana?"</li>
+        <li>"Do you intend to return to Ghana after your visit?"</li>
+      </ul>
+      <h3>How to Answer: The Key Principle</h3>
+      <p>Every answer must demonstrate that you have strong ties to Ghana and every reason to return home. The consular officer's main concern is that you will overstay your visa. Show them your job, your family, your property or your business.</p>
+      <h3>Documents to Bring to Interview</h3>
+      <ul>
+        <li>Valid passport and DS-160 confirmation</li>
+        <li>Appointment letter and visa fee payment receipt</li>
+        <li>Bank statements (6 months, showing healthy balance)</li>
+        <li>Employment letter and recent payslips</li>
+        <li>Hotel bookings and travel itinerary</li>
+        <li>Evidence of ties to Ghana (land title, marriage certificate, children's birth certificates)</li>
+      </ul>
+      <h3>Dos and Don'ts at the Interview</h3>
+      <ul>
+        <li>DO arrive 30 minutes before your appointment time</li>
+        <li>DO answer questions concisely — do not over-explain</li>
+        <li>DO be honest — lying is grounds for permanent visa ban</li>
+        <li>DON'T bring more than one companion to the interview</li>
+        <li>DON'T leave your phone or electronic devices on</li>
+      </ul>
+      <div class="callout">🇺🇸 OG Kantinka provides US visa interview preparation coaching as part of our service. Our service fee is GH₵ 1,200 (excluding embassy fee). Book a free consultation.</div>
+    `,
+        },
+      };
+
+      function openArticle(key) {
+        const a = articles[key];
+        if (!a) return;
+        document.getElementById("articleModalTitle").textContent = a.category;
+        document.getElementById("articleModalContent").innerHTML = `
+    <img src="${a.img}" class="article-hero" alt="${a.title}" loading="lazy"/>
+    <div class="article-content">
+      <div class="article-category">${a.category}</div>
+      <h2 class="article-title">${a.title}</h2>
+      <div class="article-meta">
+        <span>✍️ ${a.author}</span>
+        <span>📅 ${a.date}</span>
+        <span>⏱ ${a.readTime}</span>
+      </div>
+      <div class="article-body">${a.body}</div>
+      <div style="margin-top:28px;padding:22px;background:var(--green-pale);border-radius:var(--r-lg);text-align:center">
+        <p style="font-family:var(--ff-head);font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:12px">Need help with this? Talk to our experts — free consultation.</p>
+        <a href="contact.html" class="btn btn-green btn-md">Book Free Consultation</a>
+      </div>
+    </div>`;
+        document.getElementById("articleModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeArticle() {
+        document.getElementById("articleModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      /*NEWSLETTER*/
+      function subscribeNewsletter(e) {
+        e.preventDefault();
+        const email = document.getElementById("nl-email").value.trim();
+        if (!email) return;
+        showToast(
+          `🎉 Subscribed! Travel tips on their way to ${email}`,
+          "success",
+          4000
+        );
+        document.getElementById("newsletterForm").reset();
+      }
+    </script>
+  </body>
+</html>

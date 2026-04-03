@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Contact &amp; Book Appointment | OG Kantinka Travel Consult – Kumasi,
+      Ghana
+    </title>
+    <meta
+      name="description"
+      content="Contact OG Kantinka in Tafo, Kumasi or New Edubiase. Book an appointment online with our real-time calendar — slots update live for all visitors."
+    />
+    <link
+      rel="canonical"
+      href="https://www.ogkantinkatravel.com/contact.html"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b3c'/><text y='.9em' font-size='58' font-family='Georgia,serif' font-weight='900' fill='white' x='10' font-style='italic'>OK</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+
+    <!--FIREBASE SDK-->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+      import {
+        getDatabase,
+        ref,
+        push,
+        onValue,
+        runTransaction,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+      /*FIREBASE CONFIGURATION*/
+      const firebaseConfig = {
+        databaseURL:
+          "https://travel-site-ogk-default-rtdb.europe-west1.firebasedatabase.app",
+        apiKey: "AIzaSyDMN1zUw9ua4jrG5Ubqb7QvJReFiwQ7moU",
+        authDomain: "travel-site-ogk.firebaseapp.com",
+        projectId: "travel-site-ogk",
+        storageBucket: "travel-site-ogk.firebasestorage.app",
+        messagingSenderId: "257885572671",
+        appId: "1:257885572671:web:39c7401f6b50557ae0728a",
+        measurementId: "G-K6VC128VB9",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+      const db = getDatabase(app);
+
+      /*UNIQUE APPOINTMENT ID*/
+      function generateAptId() {
+        const ts = Math.floor(Date.now() / 1000);
+        const rnd = Math.random().toString(36).substring(2, 4).toUpperCase();
+        return `APT-${ts}-${rnd}`;
+      }
+
+      /*REAL-TIME BOOKINGS LISTENER*/
+      function listenToBookings() {
+        const bookingsRef = ref(db, "bookings");
+        onValue(bookingsRef, (snapshot) => {
+          const data = snapshot.val() || {};
+          window._fbBookings = data;
+          if (typeof window.refreshSlotUI === "function")
+            window.refreshSlotUI();
+        });
+      }
+      listenToBookings();
+
+      /*BOOK SLOT WITH TRANSACTION TO PREVENT DOUBLE BOOKING*/
+      async function bookSlotFirebase(dateStr, timeStr, aptId, userName) {
+        const slotRef = ref(db, `bookings/${dateStr}/${timeStr}`);
+        return runTransaction(slotRef, (current) => {
+          if (current !== null) return undefined;
+          return { aptId, userName, bookedAt: Date.now() };
+        });
+      }
+
+      /*EXPOSE TO GLOBAL SCOPE FOR NON-MODULE SCRIPTS*/
+      window._firebaseBookSlot = bookSlotFirebase;
+      window._generateAptId = generateAptId;
+      window._db = db;
+      window._dbRef = ref;
+      window._dbPush = push;
+      window._serverTimestamp = serverTimestamp;
+    </script>
+
+    <!--EMAILJS SDK-->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({ publicKey: "wF8MPzlOq-7CRonQt" });
+      })();
+    </script>
+
+    <style>
+      body {
+        font-family: sans-serif;
+      }
+
+      /*CONTACT GRID*/
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 48px;
+        align-items: start;
+      }
+      .contact-form-card {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 40px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+      }
+      .form-step-label {
+        font-family: var(--ff-body);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin: 22px 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .form-step-label span {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--green);
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .form-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .btn-submit {
+        width: 100%;
+        background: var(--green);
+        color: white;
+        padding: 15px;
+        border-radius: var(--r-full);
+        font-family: var(--ff-body);
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        margin-top: 8px;
+        box-shadow: var(--shadow-green);
+        transition: transform 0.18s var(--ease), box-shadow 0.18s, opacity 0.18s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 32px rgba(26, 107, 60, 0.42);
+      }
+      .btn-submit:active {
+        transform: scale(0.97);
+      }
+      .btn-submit:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-submit svg {
+        width: 16px;
+        height: 16px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2.5;
+      }
+
+      /*CONTACT INFO SIDEBAR*/
+      .contact-info-card {
+        background: linear-gradient(135deg, var(--green-dark), var(--green));
+        border-radius: var(--r-xl);
+        padding: 36px;
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+        box-shadow: var(--shadow-green);
+      }
+      .ci-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .ci-item:last-of-type {
+        border: none;
+      }
+      .ci-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--r-md);
+        background: rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .ci-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--gold-lt);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .ci-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold-lt);
+        margin-bottom: 4px;
+        display: block;
+        font-family: var(--ff-body);
+      }
+      .ci-value {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.6;
+      }
+      .contact-social-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .cs-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--r-sm);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.6);
+        transition: background 0.18s, transform 0.18s;
+        cursor: pointer;
+      }
+      .cs-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+      .cs-btn:hover {
+        background: white;
+        color: var(--green);
+        transform: translateY(-2px);
+      }
+
+      /*APPOINTMENT SECTION*/
+      .apt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .cal-card {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 30px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+      }
+      .cal-nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .cal-month-lbl {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--ink);
+      }
+      .cal-nav-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-sm);
+        border: 1.5px solid var(--gray-200);
+        background: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.18s, border-color 0.18s;
+      }
+      .cal-nav-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: var(--ink);
+        fill: none;
+        stroke-width: 2;
+      }
+      .cal-nav-btn:hover {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .cal-nav-btn:hover svg {
+        stroke: white;
+      }
+      .cal-day-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .cal-day-name {
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--gray-400);
+        padding-bottom: 8px;
+        font-family: var(--ff-body);
+      }
+      .cal-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--r-sm);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: all 0.15s;
+        position: relative;
+        user-select: none;
+        font-family: var(--ff-body);
+      }
+      .cal-day.empty {
+        cursor: default;
+      }
+      .cal-day.past {
+        opacity: 0.28;
+        cursor: not-allowed;
+      }
+      .cal-day.holiday,
+      .cal-day.full {
+        background: rgba(217, 53, 53, 0.07);
+        color: #b91c1c;
+        border-color: rgba(217, 53, 53, 0.14);
+        cursor: not-allowed;
+      }
+      .cal-day.available {
+        background: rgba(26, 107, 60, 0.07);
+        color: var(--green-dark);
+        border-color: rgba(26, 107, 60, 0.18);
+      }
+      .cal-day.available:hover {
+        background: rgba(26, 107, 60, 0.18);
+        transform: scale(1.08);
+      }
+      .cal-day.saturday.available {
+        font-weight: 900;
+      }
+      .cal-day.saturday.available::after {
+        content: "FREE";
+        position: absolute;
+        bottom: -1px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 5.5px;
+        font-weight: 800;
+        color: var(--green);
+        letter-spacing: 0.5px;
+      }
+      .cal-day.selected {
+        background: var(--green) !important;
+        color: white !important;
+        border-color: var(--green) !important;
+        box-shadow: var(--shadow-green);
+        transform: scale(1.08);
+      }
+      .cal-legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--gray-100);
+      }
+      .cal-leg-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--gray-500);
+        font-weight: 500;
+        font-family: var(--ff-body);
+      }
+      .cal-leg-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+      }
+
+      /*TIME SLOTS*/
+      .time-slots-card {
+        background: white;
+        border-radius: var(--r-lg);
+        padding: 20px;
+        border: 1.5px solid var(--gray-200);
+        margin-top: 14px;
+        display: none;
+      }
+      .time-slots-card.show {
+        display: block;
+        animation: panelFade 0.3s var(--ease-out);
+      }
+      @keyframes panelFade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .time-slots-title {
+        font-family: var(--ff-body);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--gray-600);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .time-slots-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+      }
+      .time-slot {
+        padding: 9px;
+        text-align: center;
+        border-radius: var(--r-sm);
+        font-family: var(--ff-body);
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s;
+        border: 1.5px solid transparent;
+        position: relative;
+      }
+      .time-slot.av {
+        background: rgba(26, 107, 60, 0.07);
+        color: var(--green-dark);
+        border-color: rgba(26, 107, 60, 0.18);
+      }
+      .time-slot.av:hover {
+        background: rgba(26, 107, 60, 0.18);
+        border-color: var(--green);
+      }
+      .time-slot.bk {
+        background: rgba(217, 53, 53, 0.05);
+        color: var(--gray-400);
+        cursor: not-allowed;
+        text-decoration: line-through;
+        border-color: rgba(217, 53, 53, 0.1);
+        font-size: 10.5px;
+      }
+      .time-slot.bk::after {
+        content: "Booked";
+        display: block;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 2px;
+        color: var(--crimson);
+        opacity: 0.7;
+      }
+      .time-slot.sel {
+        background: var(--green) !important;
+        color: white !important;
+        border-color: var(--green) !important;
+      }
+      .sat-badge {
+        display: inline-block;
+        background: var(--green);
+        color: white;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: var(--r-full);
+        margin-left: 6px;
+        letter-spacing: 0.5px;
+        vertical-align: middle;
+      }
+
+      /*APPOINTMENT FORM*/
+      .apt-form-card {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 32px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+      }
+      .readonly-field {
+        width: 100%;
+        background: var(--gray-100);
+        border: 1.5px solid var(--gray-200);
+        border-radius: var(--r-md);
+        padding: 12px 16px;
+        font-size: 14px;
+        color: var(--gray-500);
+        cursor: not-allowed;
+        font-family: var(--ff-body);
+      }
+
+      /*BRANCHES*/
+      .branch-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .branch-card {
+        background: white;
+        border-radius: var(--r-xl);
+        padding: 24px;
+        border: 1.5px solid var(--gray-200);
+        box-shadow: var(--shadow-xs);
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        transition: box-shadow 0.28s, transform 0.28s;
+      }
+      .branch-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-3px);
+      }
+      .branch-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: var(--r-md);
+        background: var(--green-wash);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .branch-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--green);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .branch-name {
+        font-family: var(--ff-head);
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--ink);
+        margin-bottom: 5px;
+      }
+      .branch-desc {
+        font-size: 13px;
+        color: var(--gray-500);
+        line-height: 1.65;
+      }
+      .branch-coords {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--green);
+        margin-top: 6px;
+        display: block;
+        font-family: var(--ff-body);
+      }
+      .map-wrap {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        height: 380px;
+        box-shadow: var(--shadow-md);
+        border: 1.5px solid var(--gray-200);
+        margin-top: 28px;
+      }
+      .map-wrap iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      /*SPINNER*/
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2.5px solid rgba(255, 255, 255, 0.4);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        flex-shrink: 0;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-info-card {
+          position: static;
+        }
+        .apt-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .form-2col {
+          grid-template-columns: 1fr;
+        }
+        .map-wrap {
+          display: none;
+        }
+        .branch-grid {
+          grid-template-columns: 1fr;
+        }
+        .time-slots-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .contact-form-card,
+        .apt-form-card,
+        .cal-card {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader">
+      <svg
+        class="preloader-plane"
+        width="60"
+        height="60"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--gold-lt)"
+        stroke-width="1.4"
+      >
+        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+      </svg>
+      <div class="preloader-logo">OG <span>Kantinka</span></div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+    <div id="scroll-progress"><div id="scroll-progress-bar"></div></div>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+    </button>
+    <div id="toast" role="alert" aria-live="polite"></div>
+    <div class="wa-float">
+      <div class="wa-tooltip">Chat on WhatsApp</div>
+      <a
+        href="https://wa.me/233XXXXXXXXX"
+        class="wa-btn"
+        aria-label="WhatsApp"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M11.95 1C5.925 1 1 5.925 1 11.95c0 2.111.55 4.086 1.515 5.804L1 23l5.404-1.476A10.913 10.913 0 0 0 11.95 22.9C17.975 22.9 23 17.975 23 11.95 23 5.925 17.975 1 11.95 1z"
+          />
+        </svg>
+      </a>
+    </div>
+    <div id="cookieBanner" role="dialog">
+      <p class="cookie-text">
+        We use cookies to improve your experience.
+        <a href="#">Privacy Policy</a>
+      </p>
+      <div class="cookie-btns">
+        <button class="btn-cookie-accept" id="cookieAccept">Accept All</button>
+        <button class="btn-cookie-decline" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+
+    <!--NAV-->
+    <nav class="site-nav" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo-wrap">
+          <div class="nav-logo-mark"><span>OK</span></div>
+          <div class="nav-brand">OG Kantinka<small>Travel Consult</small></div>
+        </a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="packages.html">Packages</a>
+          <a href="destinations.html">Destinations</a>
+          <a href="contact.html" class="active">Contact</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <a href="#appointment" class="btn-nav">Book Appointment</a>
+        <button
+          class="burger"
+          id="burger"
+          onclick="toggleMenu()"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="index.html" onclick="closeMenu()">Home</a>
+      <a href="about.html" onclick="closeMenu()">About</a>
+      <a href="services.html" onclick="closeMenu()">Services</a>
+      <a href="packages.html" onclick="closeMenu()">Packages</a>
+      <a href="destinations.html" onclick="closeMenu()">Destinations</a>
+      <a href="contact.html" class="active" onclick="closeMenu()">Contact</a>
+      <a href="blog.html" onclick="closeMenu()">Blog</a>
+      <a href="#appointment" class="btn-nav" onclick="closeMenu()"
+        >Book Appointment</a
+      >
+    </nav>
+
+    <main>
+      <!--PAGE HERO-->
+      <header class="page-hero">
+        <div class="page-hero-bg">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&auto=format&fit=crop&q=60"
+            alt=""
+            loading="eager"
+            width="1400"
+            height="800"
+          />
+        </div>
+        <div class="page-hero-body">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a><span class="sep">›</span
+            ><span class="current">Contact</span>
+          </div>
+          <div class="page-eyebrow">Get In Touch</div>
+          <h1 class="page-hero-title">
+            Contact &amp; <span>Book Appointments</span>
+          </h1>
+          <p class="page-hero-sub">
+            Visit us in Tafo–Kumasi or New Edubiase. Book online with our
+            real-time calendar. First consultation is always free.
+          </p>
+        </div>
+      </header>
+
+      <!--CONTACT SECTION-->
+      <section class="section section-white" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-grid">
+            <!--CONTACT FORM-->
+            <div>
+              <div class="section-header" style="margin-bottom: 28px">
+                <div class="section-eyebrow">Send a Message</div>
+                <h2 class="section-heading" id="contact-heading">
+                  We'd Love to <em>Hear from You</em>
+                </h2>
+              </div>
+              <div class="contact-form-card reveal">
+                <form id="contactForm" novalidate>
+                  <div class="form-step-label"><span>1</span>Your Details</div>
+                  <div class="form-2col">
+                    <div class="form-group">
+                      <label class="form-label req" for="cf-name"
+                        >Full Name</label
+                      >
+                      <input
+                        class="form-input"
+                        id="cf-name"
+                        type="text"
+                        placeholder="Kwame Asante"
+                        required
+                      />
+                      <span class="form-error" id="err-cf-name"
+                        >Please enter your name.</span
+                      >
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label req" for="cf-phone"
+                        >Phone / WhatsApp</label
+                      >
+                      <input
+                        class="form-input"
+                        id="cf-phone"
+                        type="tel"
+                        placeholder="+233 XX XXX XXXX"
+                        required
+                      />
+                      <span class="form-error" id="err-cf-phone"
+                        >Please enter a valid number.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label req" for="cf-email"
+                      >Email Address</label
+                    >
+                    <input
+                      class="form-input"
+                      id="cf-email"
+                      type="email"
+                      placeholder="kwame@email.com"
+                      required
+                    />
+                    <span class="form-error" id="err-cf-email"
+                      >Please enter a valid email.</span
+                    >
+                  </div>
+                  <div class="form-step-label" style="margin-top: 8px">
+                    <span>2</span>Your Enquiry
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label req" for="cf-service"
+                      >Service</label
+                    >
+                    <select class="form-input" id="cf-service" required>
+                      <option value="">— Select a service —</option>
+                      <option>Visa Assistance</option>
+                      <option>Flight Ticketing</option>
+                      <option>Hotel Booking</option>
+                      <option>Travel Insurance</option>
+                      <option>Passport Application</option>
+                      <option>Birth Certificate</option>
+                      <option>Airport Transfer</option>
+                      <option>Car Rental / Sales</option>
+                      <option>Medical Tourism</option>
+                      <option>Corporate Travel</option>
+                      <option>Import &amp; Export</option>
+                      <option>Money Exchange</option>
+                      <option>Work Abroad</option>
+                      <option>Study Abroad</option>
+                      <option>Tour Package</option>
+                      <option>FIFA 2026 Package</option>
+                      <option>Travel Now Pay Later</option>
+                      <option>General Enquiry</option>
+                    </select>
+                    <span class="form-error" id="err-cf-service"
+                      >Please select a service.</span
+                    >
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cf-branch"
+                      >Preferred Branch</label
+                    >
+                    <select class="form-input" id="cf-branch">
+                      <option value="">No preference</option>
+                      <option>Tafo, Kumasi Branch</option>
+                      <option>New Edubiase Branch</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cf-message">Message</label>
+                    <textarea
+                      class="form-input"
+                      id="cf-message"
+                      placeholder="Tell us more about what you need…"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn-submit"
+                    id="contactSubmitBtn"
+                  >
+                    Send Message
+                    <svg viewBox="0 0 24 24">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!--CONTACT INFO SIDEBAR-->
+            <div>
+              <div class="contact-info-card reveal-right">
+                <div
+                  style="
+                    font-family: var(--ff-head);
+                    font-size: 1.15rem;
+                    font-weight: 800;
+                    color: white;
+                    margin-bottom: 4px;
+                  "
+                >
+                  How to Reach Us
+                </div>
+                <p
+                  style="
+                    font-size: 13px;
+                    color: rgba(255, 255, 255, 0.48);
+                    margin-bottom: 4px;
+                  "
+                >
+                  Two branches · Ashanti Region, Ghana
+                </p>
+                <div class="ci-item">
+                  <div class="ci-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                      />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ci-label">Main Branch</span>
+                    <div class="ci-value">
+                      Tafo, Kumasi<br />Mon–Fri 8am–6pm · Sat 8am–2pm
+                    </div>
+                  </div>
+                </div>
+                <div class="ci-item">
+                  <div class="ci-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                      />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ci-label">Second Branch</span>
+                    <div class="ci-value">
+                      New Edubiase, Ashanti Region<br />Mon–Fri 8am–5pm
+                    </div>
+                  </div>
+                </div>
+                <div class="ci-item">
+                  <div class="ci-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.35 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ci-label">Phone / WhatsApp</span>
+                    <div class="ci-value">+233 XX XXX XXXX</div>
+                  </div>
+                </div>
+                <div class="ci-item">
+                  <div class="ci-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                      />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ci-label">Email</span>
+                    <div class="ci-value">info@ogkantinkatravel.com</div>
+                  </div>
+                </div>
+                <div class="contact-social-row">
+                  <a class="cs-btn" href="#" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                      />
+                    </svg>
+                  </a>
+                  <a class="cs-btn" href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <path
+                        d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                      />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                  </a>
+                  <a
+                    class="cs-btn"
+                    href="https://wa.me/233XXXXXXXXX"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="WhatsApp"
+                    style="
+                      background: #25d366;
+                      border-color: #25d366;
+                      color: white;
+                    "
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                      />
+                    </svg>
+                  </a>
+                  <a class="cs-btn" href="#" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--APPOINTMENT SECTION-->
+      <section
+        class="section section-cream"
+        id="appointment"
+        aria-labelledby="apt-heading"
+      >
+        <div class="container">
+          <div class="section-header centered reveal">
+            <div class="section-eyebrow">Book Online</div>
+            <h2 class="section-heading" id="apt-heading">
+              Schedule Your <em>Consultation</em>
+            </h2>
+            <p class="section-sub" style="margin: 12px auto 0">
+              <span style="color: var(--green); font-weight: 700"
+                >Green = Available</span
+              >
+              ·
+              <span style="color: var(--crimson); font-weight: 700"
+                >Red = Booked</span
+              >
+              · <strong>Saturdays FREE</strong
+              ><span class="sat-badge">FREE</span>
+            </p>
+            <p
+              style="
+                font-size: 12.5px;
+                color: var(--gray-400);
+                margin-top: 10px;
+              "
+            >
+              Slots update in real-time — when any visitor books a slot it
+              immediately becomes unavailable to everyone else.
+            </p>
+          </div>
+
+          <div class="apt-grid">
+            <!--CALENDAR-->
+            <div>
+              <div class="cal-card reveal">
+                <div class="cal-nav-row">
+                  <button
+                    class="cal-nav-btn"
+                    onclick="changeMonth(-1)"
+                    aria-label="Previous month"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
+                  <div class="cal-month-lbl" id="calMonthLabel">Loading…</div>
+                  <button
+                    class="cal-nav-btn"
+                    onclick="changeMonth(1)"
+                    aria-label="Next month"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="cal-day-grid" id="calGrid"></div>
+                <div class="cal-legend">
+                  <div class="cal-leg-item">
+                    <div
+                      class="cal-leg-dot"
+                      style="
+                        background: rgba(26, 107, 60, 0.2);
+                        border: 1px solid rgba(26, 107, 60, 0.4);
+                      "
+                    ></div>
+                    Available
+                  </div>
+                  <div class="cal-leg-item">
+                    <div
+                      class="cal-leg-dot"
+                      style="
+                        background: rgba(217, 53, 53, 0.15);
+                        border: 1px solid rgba(217, 53, 53, 0.3);
+                      "
+                    ></div>
+                    Booked / Holiday
+                  </div>
+                  <div
+                    class="cal-leg-item"
+                    style="font-weight: 700; color: var(--ink)"
+                  >
+                    Sat = FREE consult
+                  </div>
+                </div>
+              </div>
+              <div class="time-slots-card" id="timeSlotsCard">
+                <div class="time-slots-title">
+                  Available Times — <span id="selDateLabel"></span>
+                </div>
+                <div class="time-slots-grid" id="timeSlotsGrid"></div>
+              </div>
+            </div>
+
+            <!--APPOINTMENT FORM-->
+            <div class="apt-form-card reveal-right">
+              <div
+                style="
+                  font-family: var(--ff-head);
+                  font-size: 1.05rem;
+                  font-weight: 700;
+                  color: var(--ink);
+                  margin-bottom: 22px;
+                "
+              >
+                Appointment Details
+              </div>
+              <form id="aptForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label req" for="apt-name">Full Name</label>
+                  <input
+                    class="form-input"
+                    id="apt-name"
+                    type="text"
+                    placeholder="Your full name"
+                    required
+                  />
+                  <span class="form-error" id="err-apt-name">Required.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label req" for="apt-phone"
+                    >Phone / WhatsApp</label
+                  >
+                  <input
+                    class="form-input"
+                    id="apt-phone"
+                    type="tel"
+                    placeholder="+233 XX XXX XXXX"
+                    required
+                  />
+                  <span class="form-error" id="err-apt-phone">Required.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label req" for="apt-email"
+                    >Email Address</label
+                  >
+                  <input
+                    class="form-input"
+                    id="apt-email"
+                    type="email"
+                    placeholder="your@email.com"
+                    required
+                  />
+                  <span class="form-error" id="err-apt-email"
+                    >Valid email required.</span
+                  >
+                </div>
+                <div class="form-group">
+                  <label class="form-label req" for="apt-service"
+                    >Service</label
+                  >
+                  <select class="form-input" id="apt-service" required>
+                    <option value="">— What do you need? —</option>
+                    <option>Visa Assistance</option>
+                    <option>Flight Ticketing</option>
+                    <option>Hotel Booking</option>
+                    <option>Travel Insurance</option>
+                    <option>Passport Application</option>
+                    <option>Birth Certificate</option>
+                    <option>Work Abroad</option>
+                    <option>Study Abroad</option>
+                    <option>Tour Package</option>
+                    <option>Money Exchange</option>
+                    <option>FIFA 2026 Package</option>
+                    <option>General Consultation</option>
+                  </select>
+                  <span class="form-error" id="err-apt-service"
+                    >Please select.</span
+                  >
+                </div>
+                <div class="form-group">
+                  <label class="form-label req" for="apt-branch">Branch</label>
+                  <select class="form-input" id="apt-branch" required>
+                    <option value="">— Select branch —</option>
+                    <option>Tafo, Kumasi Branch</option>
+                    <option>New Edubiase Branch</option>
+                  </select>
+                  <span class="form-error" id="err-apt-branch"
+                    >Please select a branch.</span
+                  >
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Selected Date</label>
+                  <input
+                    class="readonly-field"
+                    id="apt-date-display"
+                    type="text"
+                    placeholder="Click a date on the calendar"
+                    readonly
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Selected Time</label>
+                  <input
+                    class="readonly-field"
+                    id="apt-time-display"
+                    type="text"
+                    placeholder="Select a time slot above"
+                    readonly
+                  />
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                  <label class="form-label" for="apt-notes"
+                    >Notes (optional)</label
+                  >
+                  <textarea
+                    class="form-input"
+                    id="apt-notes"
+                    placeholder="Anything else we should know?"
+                    style="min-height: 80px"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="btn-submit"
+                  id="aptSubmitBtn"
+                  style="margin-top: 16px"
+                >
+                  Confirm Appointment
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--BRANCHES AND MAP-->
+      <section class="section section-white" aria-labelledby="branches-heading">
+        <div class="container">
+          <div class="section-header reveal" style="margin-bottom: 28px">
+            <div class="section-eyebrow">Our Locations</div>
+            <h2 class="section-heading" id="branches-heading">
+              Find Our <em>Branches</em>
+            </h2>
+          </div>
+          <div class="branch-grid">
+            <div class="branch-card reveal d1">
+              <div class="branch-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="branch-name">Tafo, Kumasi — Main Branch</div>
+                <p class="branch-desc">
+                  Our principal office handling all services. Walk-in or book an
+                  appointment online.
+                </p>
+                <span class="branch-coords">6°44′34″N 1°36′59″W</span>
+              </div>
+            </div>
+            <div class="branch-card reveal d2">
+              <div class="branch-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </div>
+              <div>
+                <div class="branch-name">New Edubiase — Second Branch</div>
+                <p class="branch-desc">
+                  Regional office serving Ashanti South. Education and travel
+                  focus.
+                </p>
+                <span class="branch-coords">6°4′N 1°24′W</span>
+              </div>
+            </div>
+          </div>
+          <div class="map-wrap reveal">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15876.0!2d-1.6164!3d6.7429!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb96a74a0083e3%3A0x4b7b4b4b4b4b4b4b!2sTafo%2C%20Kumasi!5e0!3m2!1sen!2sgh!4v1700000000000!5m2!1sen!2sgh"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="OG Kantinka Tafo Kumasi"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--CONTACT SUCCESS MODAL-->
+    <div
+      class="success-overlay"
+      id="contactSuccess"
+      onclick="if(event.target===this){this.classList.remove('open');document.body.style.overflow=''}"
+    >
+      <div class="success-modal">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+        </div>
+        <h2>Message Sent!</h2>
+        <p>
+          Thank you for reaching out. We'll reply via WhatsApp or email within a
+          few hours.
+        </p>
+        <button
+          class="btn-close-success"
+          onclick="document.getElementById('contactSuccess').classList.remove('open');document.body.style.overflow=''"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+
+    <!--APPOINTMENT CONFIRMED MODAL-->
+    <div
+      class="success-overlay"
+      id="aptSuccess"
+      onclick="if(event.target===this){this.classList.remove('open');document.body.style.overflow=''}"
+    >
+      <div class="success-modal" style="max-width: 460px">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+        </div>
+        <h2>Appointment Confirmed!</h2>
+        <p id="aptConfirmText">
+          Your appointment has been booked. A confirmation email is on its way.
+        </p>
+        <p
+          id="aptIdText"
+          style="
+            font-family: var(--ff-head);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--green);
+            margin-top: 8px;
+          "
+        ></p>
+        <p style="font-size: 12px; color: var(--gray-400); margin-top: 6px">
+          Keep your appointment ID for your records. To reschedule, contact us
+          at least 24 hours in advance.
+        </p>
+        <button
+          class="btn-close-success"
+          onclick="document.getElementById('aptSuccess').classList.remove('open');document.body.style.overflow=''"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+
+    <!--FOOTER-->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand-wrap">
+              <div class="footer-logo-mark">OK</div>
+              <div>
+                <div class="footer-brand-name">OG Kantinka Travel Consult</div>
+                <div class="footer-brand-sub">Your Journey, Our Expertise</div>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Ghana's trusted travel &amp; migration experts. Two branches in
+              the Ashanti Region.
+            </p>
+            <div class="footer-socials">
+              <a class="footer-social-btn" href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  />
+                </svg>
+              </a>
+              <a class="footer-social-btn" href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a class="footer-social-btn" href="#" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-heading">Quick Links</div>
+            <nav class="footer-links">
+              <a href="index.html">Home</a>
+              <a href="about.html">About Us</a>
+              <a href="services.html">Services</a>
+              <a href="packages.html">Packages</a>
+              <a href="destinations.html">Destinations</a>
+              <a href="contact.html">Book Appointment</a>
+              <a href="blog.html">Blog</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Services</div>
+            <nav class="footer-links">
+              <a href="services.html#visa">Visa Assistance</a>
+              <a href="services.html#flights">Flight Ticketing</a>
+              <a href="services.html#hotels">Hotel Booking</a>
+              <a href="services.html#insurance">Travel Insurance</a>
+              <a href="services.html#passport">Passport &amp; Docs</a>
+              <a href="services.html#exchange">Money Exchange</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-col-heading">Contact</div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <strong
+                  style="
+                    color: rgba(255, 255, 255, 0.72);
+                    font-size: 13px;
+                    display: block;
+                  "
+                  >Tafo, Kumasi</strong
+                >
+                <span style="font-size: 12px">Mon–Fri 8am–6pm</span>
+              </div>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.35 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              +233 XX XXX XXXX
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2025 OG Kantinka Travel Consult. All rights reserved.
+          </p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      /*EMAILJS CONFIGURATION*/
+      const EMAILJS_SERVICE_ID = "service_j1e4zrr";
+      const EMAILJS_CONTACT_TEMPLATE_ID = "template_lqoc6pk";
+      const EMAILJS_APT_TEMPLATE_ID = "template_1vf9a5s";
+      const VENDOR_EMAIL = "aduseikofi499@gmail.com";
+      const EMAILJS_SEND_GAP_MS = 1200;
+      const ASYNC_TIMEOUT_MS = 15000;
+
+      /*CALENDAR CONSTANTS*/
+      const GH_HOLIDAYS = [
+        "01-01",
+        "01-07",
+        "03-06",
+        "04-18",
+        "04-21",
+        "05-01",
+        "07-01",
+        "09-21",
+        "12-25",
+        "12-26",
+      ];
+      const ALL_SLOTS = [
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+      ];
+      const MONTH_NAMES = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+      const SHORT_MON = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+      let calYear,
+        calMonth,
+        selectedDate = null,
+        selectedTime = null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      /*CALENDAR INIT*/
+      function initCalendar() {
+        calYear = today.getFullYear();
+        calMonth = today.getMonth();
+        renderCalendar();
+      }
+
+      function renderCalendar() {
+        document.getElementById(
+          "calMonthLabel"
+        ).textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+        const grid = document.getElementById("calGrid");
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        grid.innerHTML = dayNames
+          .map((d) => `<div class="cal-day-name">${d}</div>`)
+          .join("");
+
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++)
+          grid.innerHTML += `<div class="cal-day empty"></div>`;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const mm = String(calMonth + 1).padStart(2, "0");
+          const dd = String(d).padStart(2, "0");
+          const dateStr = `${calYear}-${mm}-${dd}`;
+          const dateObj = new Date(calYear, calMonth, d);
+          const dow = dateObj.getDay();
+          const isPast = dateObj < today;
+          const isHoliday = GH_HOLIDAYS.includes(`${mm}-${dd}`);
+          const isSunday = dow === 0;
+          const isSaturday = dow === 6;
+
+          const fbSlots =
+            (window._fbBookings && window._fbBookings[dateStr]) || {};
+          const bookedCount = Object.keys(fbSlots).length;
+          const isFull = bookedCount >= ALL_SLOTS.length;
+          const isSelected = selectedDate === dateStr;
+
+          let cls = "cal-day";
+          if (isPast) cls += " past";
+          else if (isHoliday || isSunday || isFull) cls += " holiday";
+          else {
+            cls += " available";
+            if (isSaturday) cls += " saturday";
+          }
+          if (isSelected) cls += " selected";
+
+          const isClickable = !isPast && !isHoliday && !isSunday && !isFull;
+          grid.innerHTML += `<div class="${cls}" ${
+            isClickable
+              ? `onclick="pickDate('${dateStr}','${d} ${SHORT_MON[calMonth]} ${calYear}',${isSaturday})"`
+              : ""
+          } role="${isClickable ? "button" : ""}" aria-label="${d} ${
+            MONTH_NAMES[calMonth]
+          }">${d}</div>`;
+        }
+      }
+
+      /*CALLED BY FIREBASE LISTENER WHEN ANY SLOT CHANGES*/
+      window.refreshSlotUI = function () {
+        renderCalendar();
+        if (selectedDate) refreshTimeSlots();
+      };
+
+      function changeMonth(direction) {
+        calMonth += direction;
+        if (calMonth > 11) {
+          calMonth = 0;
+          calYear++;
+        }
+        if (calMonth < 0) {
+          calMonth = 11;
+          calYear--;
+        }
+        renderCalendar();
+      }
+
+      function pickDate(dateStr, label, isSaturday) {
+        selectedDate = dateStr;
+        selectedTime = null;
+        document.getElementById("apt-date-display").value = isSaturday
+          ? `${label} (Saturday — FREE Consultation)`
+          : label;
+        document.getElementById("apt-time-display").value = "";
+        renderCalendar();
+        refreshTimeSlots();
+        document.getElementById("timeSlotsCard").classList.add("show");
+        document.getElementById("timeSlotsGrid").parentElement.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }
+
+      function refreshTimeSlots() {
+        if (!selectedDate) return;
+        const isSaturday = new Date(selectedDate + "T00:00:00").getDay() === 6;
+        const fbSlots =
+          (window._fbBookings && window._fbBookings[selectedDate]) || {};
+        document.getElementById("selDateLabel").textContent = isSaturday
+          ? `${
+              document.getElementById("apt-date-display").value.split(" (")[0]
+            } — FREE Day ✦`
+          : document.getElementById("apt-date-display").value;
+
+        document.getElementById("timeSlotsGrid").innerHTML = ALL_SLOTS.map(
+          (t) => {
+            const isBooked = !!fbSlots[t];
+            const label = isSaturday ? `${t} ✦` : t;
+            return isBooked
+              ? `<div class="time-slot bk" title="Already booked">${label}</div>`
+              : `<div class="time-slot av ${
+                  selectedTime === t ? "sel" : ""
+                }" onclick="pickTime('${t}','${t}${
+                  isSaturday ? " (Free)" : ""
+                }')">${label}</div>`;
+          }
+        ).join("");
+      }
+
+      function pickTime(timeStr, label) {
+        selectedTime = timeStr;
+        document.getElementById("apt-time-display").value = label;
+        refreshTimeSlots();
+      }
+
+      /*SHARED FIELD VALIDATOR*/
+      function validateField(field, errId, condition) {
+        const errEl = document.getElementById(errId);
+        if (!condition) {
+          field.classList.add("error");
+          errEl.classList.add("visible");
+          return false;
+        }
+        field.classList.remove("error");
+        errEl.classList.remove("visible");
+        return true;
+      }
+
+      function delay(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function withTimeout(promise, label, timeoutMs = ASYNC_TIMEOUT_MS) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) =>
+            setTimeout(
+              () =>
+                reject(new Error(`${label} timed out after ${timeoutMs}ms`)),
+              timeoutMs
+            )
+          ),
+        ]);
+      }
+
+      async function sendEmailBatch(batch) {
+        const results = [];
+        for (let i = 0; i < batch.length; i++) {
+          const email = batch[i];
+          console.log(`EmailJS ${email.label} recipient:`, email.params?.to_email);
+          try {
+            await withTimeout(
+              emailjs.send(email.serviceId, email.templateId, email.params),
+              `EmailJS ${email.label}`
+            );
+            results.push({ label: email.label, ok: true });
+          } catch (error) {
+            console.error(`EmailJS ${email.label} failed:`, {
+              status: error?.status,
+              text: error?.text,
+              error,
+            });
+            results.push({ label: email.label, ok: false, error });
+          }
+
+          if (i < batch.length - 1) {
+            await delay(EMAILJS_SEND_GAP_MS);
+          }
+        }
+        return results;
+      }
+
+      function normalizeEmail(value) {
+        return value.trim().toLowerCase();
+      }
+
+      function isRecipientAddressError(result) {
+        return (
+          !result?.ok &&
+          result?.error?.status === 422 &&
+          typeof result?.error?.text === "string" &&
+          result.error.text.toLowerCase().includes("recipients address is corrupted")
+        );
+      }
+
+      /*CONTACT FORM SUBMIT*/
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const nameField = document.getElementById("cf-name");
+          const emailField = document.getElementById("cf-email");
+          const phoneField = document.getElementById("cf-phone");
+          const serviceField = document.getElementById("cf-service");
+          const isValid = [
+            validateField(
+              nameField,
+              "err-cf-name",
+              nameField.value.trim().length >= 2
+            ),
+            validateField(
+              emailField,
+              "err-cf-email",
+              /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)
+            ),
+            validateField(
+              phoneField,
+              "err-cf-phone",
+              phoneField.value.replace(/\D/g, "").length >= 7
+            ),
+            validateField(
+              serviceField,
+              "err-cf-service",
+              serviceField.value !== ""
+            ),
+          ].every(Boolean);
+          if (!isValid) return;
+          const btn = document.getElementById("contactSubmitBtn");
+          btn.disabled = true;
+          btn.innerHTML = '<div class="spinner"></div> Sending...';
+          const payload = {
+            name: nameField.value.trim(),
+            phone: phoneField.value.trim(),
+            email: normalizeEmail(emailField.value),
+            service: serviceField.value,
+            branch: document.getElementById("cf-branch").value,
+            message: document.getElementById("cf-message").value.trim(),
+          };
+          try {
+            await withTimeout(
+              window._dbPush(window._dbRef(window._db, "contactEnquiries"), {
+                ...payload,
+                source: "website-contact-form",
+                createdAt: window._serverTimestamp(),
+              }),
+              "Saving contact enquiry"
+            );
+            const emailResults = await sendEmailBatch([
+              {
+                label: "contact vendor notification",
+                serviceId: EMAILJS_SERVICE_ID,
+                templateId: EMAILJS_CONTACT_TEMPLATE_ID,
+                params: {
+                  to_name: "OG Kantinka Travel Consult",
+                  to_email: VENDOR_EMAIL,
+                  from_name: payload.name,
+                  reply_to: payload.email,
+                  service: payload.service,
+                  message: `Name: ${payload.name}\nPhone: ${
+                    payload.phone
+                  }\nEmail: ${payload.email}\nBranch: ${
+                    payload.branch || "No preference"
+                  }\nService: ${payload.service}\n\nMessage:\n${
+                    payload.message || "None"
+                  }`,
+                  subject: `New contact enquiry - ${payload.service}`,
+                },
+              },
+              {
+                label: "contact customer confirmation",
+                serviceId: EMAILJS_SERVICE_ID,
+                templateId: EMAILJS_CONTACT_TEMPLATE_ID,
+                params: {
+                  to_name: payload.name,
+                  to_email: payload.email,
+                  from_name: "OG Kantinka Travel Consult",
+                  reply_to: VENDOR_EMAIL,
+                  service: payload.service,
+                  message: payload.message || "No message provided.",
+                  subject: `We received your enquiry - ${payload.service}`,
+                },
+              },
+            ]);
+            const vendorEmailSent = emailResults.some(
+              (result) =>
+                result.label === "contact vendor notification" && result.ok
+            );
+            const customerEmailSent = emailResults.some(
+              (result) =>
+                result.label === "contact customer confirmation" && result.ok
+            );
+            const customerEmailRejected = emailResults.some(
+              (result) =>
+                result.label === "contact customer confirmation" &&
+                isRecipientAddressError(result)
+            );
+            if (!vendorEmailSent) {
+              throw new Error("Vendor notification email failed.");
+            }
+            if (!customerEmailSent) {
+              showToast(
+                customerEmailRejected
+                  ? `Your message was received, but EmailJS rejected the customer email address: ${payload.email}`
+                  : "Your message was received, but the confirmation email could not be sent.",
+                "error",
+                5000
+              );
+            }
+            this.reset();
+            document.getElementById("contactSuccess").classList.add("open");
+            document.body.style.overflow = "hidden";
+          } catch (err) {
+            console.error("Contact form error:", err);
+            showToast(
+              "Could not send your message. Please try again.",
+              "error"
+            );
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML =
+              'Send Message <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+          }
+        });
+      /*APPOINTMENT FORM SUBMIT*/
+      document
+        .getElementById("aptForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const nameField = document.getElementById("apt-name");
+          const emailField = document.getElementById("apt-email");
+          const phoneField = document.getElementById("apt-phone");
+          const serviceField = document.getElementById("apt-service");
+          const branchField = document.getElementById("apt-branch");
+          const isValid = [
+            validateField(
+              nameField,
+              "err-apt-name",
+              nameField.value.trim().length >= 2
+            ),
+            validateField(
+              emailField,
+              "err-apt-email",
+              /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)
+            ),
+            validateField(
+              phoneField,
+              "err-apt-phone",
+              phoneField.value.replace(/\D/g, "").length >= 7
+            ),
+            validateField(
+              serviceField,
+              "err-apt-service",
+              serviceField.value !== ""
+            ),
+            validateField(
+              branchField,
+              "err-apt-branch",
+              branchField.value !== ""
+            ),
+          ].every(Boolean);
+          if (!isValid) return;
+          if (!selectedDate || !selectedTime) {
+            showToast(
+              "Please select a date and time from the calendar.",
+              "error"
+            );
+            return;
+          }
+          const btn = document.getElementById("aptSubmitBtn");
+          btn.disabled = true;
+          btn.innerHTML = '<div class="spinner"></div> Processing...';
+          const customerEmail = normalizeEmail(emailField.value);
+          const aptId = window._generateAptId
+            ? window._generateAptId()
+            : `APT-${Date.now()}-XX`;
+          const dateStr = selectedDate;
+          const timeStr = selectedTime;
+          const dateLabel = document.getElementById("apt-date-display").value;
+          try {
+            if (window._firebaseBookSlot) {
+              const result = await withTimeout(
+                window._firebaseBookSlot(
+                  dateStr,
+                  timeStr,
+                  aptId,
+                  nameField.value.trim()
+                ),
+                "Booking appointment slot"
+              );
+              if (!result.committed) {
+                showToast(
+                  "This slot was just taken. Please select another time.",
+                  "error"
+                );
+                btn.disabled = false;
+                btn.innerHTML =
+                  'Confirm Appointment <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+                selectedTime = null;
+                refreshTimeSlots();
+                return;
+              }
+            }
+            const emailResults = await sendEmailBatch([
+              {
+                label: "appointment vendor notification",
+                serviceId: EMAILJS_SERVICE_ID,
+                templateId: EMAILJS_APT_TEMPLATE_ID,
+                params: {
+                  aptId,
+                  to_name: "OG Kantinka Travel Consult",
+                  to_email: VENDOR_EMAIL,
+                  from_name: nameField.value.trim(),
+                  reply_to: customerEmail,
+                  userName: nameField.value.trim(),
+                  userEmail: customerEmail,
+                  dateStr: dateLabel,
+                  timeStr,
+                  branch: branchField.value,
+                  service: serviceField.value,
+                  subject: `New appointment booked - ${aptId}`,
+                },
+              },
+              {
+                label: "appointment customer confirmation",
+                serviceId: EMAILJS_SERVICE_ID,
+                templateId: EMAILJS_APT_TEMPLATE_ID,
+                params: {
+                  aptId,
+                  to_name: nameField.value.trim(),
+                  to_email: customerEmail,
+                  from_name: "OG Kantinka Travel Consult",
+                  reply_to: VENDOR_EMAIL,
+                  userName: nameField.value.trim(),
+                  userEmail: customerEmail,
+                  dateStr: dateLabel,
+                  timeStr,
+                  branch: branchField.value,
+                  service: serviceField.value,
+                  subject: `Appointment Confirmed - ${aptId}`,
+                },
+              },
+            ]);
+            const vendorEmailSent = emailResults.some(
+              (result) =>
+                result.label === "appointment vendor notification" && result.ok
+            );
+            const customerEmailSent = emailResults.some(
+              (result) =>
+                result.label === "appointment customer confirmation" &&
+                result.ok
+            );
+            const customerEmailRejected = emailResults.some(
+              (result) =>
+                result.label === "appointment customer confirmation" &&
+                isRecipientAddressError(result)
+            );
+            let confirmationTail = "Check your email for a full confirmation.";
+            if (!vendorEmailSent && !customerEmailSent) {
+              confirmationTail =
+                "Your slot is booked, but both emails failed. Please contact the office to confirm the details.";
+            } else if (!customerEmailSent) {
+              confirmationTail =
+                customerEmailRejected
+                  ? `Your slot is booked, but EmailJS rejected the customer email address: ${customerEmail}`
+                  : "Your slot is booked, but the confirmation email could not be sent.";
+            } else if (!vendorEmailSent) {
+              confirmationTail =
+                "Your confirmation email was sent, but the office notification email failed.";
+            }
+            document.getElementById(
+              "aptConfirmText"
+            ).innerHTML = `<strong>${nameField.value.trim()}</strong>'s appointment is confirmed!<br/>
+            Date: ${dateLabel} at ${timeStr}<br/>
+            Branch: ${branchField.value}<br/>
+            Service: ${serviceField.value}<br/><br/>
+            ${confirmationTail}`;
+            document.getElementById(
+              "aptIdText"
+            ).textContent = `Appointment ID: ${aptId}`;
+            document.getElementById("aptSuccess").classList.add("open");
+            document.body.style.overflow = "hidden";
+            this.reset();
+            selectedDate = null;
+            selectedTime = null;
+            document.getElementById("timeSlotsCard").classList.remove("show");
+            renderCalendar();
+          } catch (err) {
+            console.error("Booking error:", err);
+            showToast("Something went wrong. Please try again.", "error");
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML =
+              'Confirm Appointment <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+          }
+        });
+      /*PRE-FILL SERVICE FROM SESSION*/
+      (function prefillServiceFromSession() {
+        const saved = sessionStorage.getItem("selectedService");
+        if (!saved) return;
+        sessionStorage.removeItem("selectedService");
+        [
+          document.getElementById("cf-service"),
+          document.getElementById("apt-service"),
+        ].forEach((sel) => {
+          if (!sel) return;
+          for (let i = 0; i < sel.options.length; i++) {
+            if (
+              sel.options[i].text.toLowerCase().includes(saved.toLowerCase())
+            ) {
+              sel.selectedIndex = i;
+              break;
+            }
+          }
+        });
+      })();
+
+      /*INIT CALENDAR ON DOM READY*/
+      document.addEventListener("DOMContentLoaded", initCalendar);
+    </script>
+  </body>
+</html>
